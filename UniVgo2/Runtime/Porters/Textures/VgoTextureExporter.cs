@@ -87,10 +87,19 @@ namespace UniVgo2.Porters
                 vgoStorage.Layout.textures = new List<VgoTexture?>();
             }
 
-            int srcTextureInstanceId = srcTexture.GetInstanceID();
+#if UNITY_6000_4_OR_NEWER
+            EntityId srcTextureEntityId = srcTexture.GetEntityId();
+
+            ulong srcTextureId = EntityId.ToULong(srcTextureEntityId);
 
             VgoTexture? vgoTexture = vgoStorage.Layout.textures
-                .FirstOrDefault(x => x?.id == srcTextureInstanceId);
+                .FirstOrDefault(x => x?.id == srcTextureId);
+#else
+            int srcTextureId = srcTexture.GetInstanceID();
+
+            VgoTexture? vgoTexture = vgoStorage.Layout.textures
+                .FirstOrDefault(x => x?.id == srcTextureId);
+#endif
 
             if (vgoTexture != null)
             {
@@ -216,7 +225,7 @@ namespace UniVgo2.Porters
 
             vgoTexture = new VgoTexture
             {
-                id = srcTextureInstanceId,
+                id = srcTextureId,
                 name = convertedTexture.name,
                 source = accessorIndex,
                 //width = convertedTexture.width,

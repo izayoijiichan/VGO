@@ -239,13 +239,21 @@ namespace UniVgo2
                     continue;
                 }
 
+#if UNITY_6000_4_OR_NEWER
+                EntityId animationClipEntityId = animation.clip.GetEntityId();
+
+                if (animationClipList.Exists(c => c.GetEntityId() == animationClipEntityId))
+                {
+                    continue;
+                }
+#else
                 int animationClipInstanceId = animation.clip.GetInstanceID();
 
                 if (animationClipList.Exists(c => c.GetInstanceID() == animationClipInstanceId))
                 {
                     continue;
                 }
-
+#endif
                 animationClipList.Add(animation.clip);
             }
 
@@ -275,13 +283,21 @@ namespace UniVgo2
                         continue;
                     }
 
+#if UNITY_6000_4_OR_NEWER
+                    EntityId materialEntityId = material.GetEntityId();
+
+                    if (materialList.Exists(m => m.GetEntityId() == materialEntityId))
+                    {
+                        continue;
+                    }
+#else
                     int materialInstanceId = material.GetInstanceID();
 
                     if (materialList.Exists(m => m.GetInstanceID() == materialInstanceId))
                     {
                         continue;
                     }
-
+#endif
                     materialList.Add(material);
                 }
             }
@@ -388,13 +404,21 @@ namespace UniVgo2
                 }
                 else
                 {
+#if UNITY_6000_4_OR_NEWER
+                    EntityId meshEntityId = mesh.GetEntityId();
+
+                    if (meshAssetList.Exists(x => x.Mesh.GetEntityId() == meshEntityId))
+                    {
+                        continue;
+                    }
+#else
                     int meshInstanceId = mesh.GetInstanceID();
 
                     if (meshAssetList.Exists(x => x.Mesh.GetInstanceID() == meshInstanceId))
                     {
                         continue;
                     }
-
+#endif
                     meshAsset = new MeshAsset(mesh);
                 }
 
@@ -443,13 +467,21 @@ namespace UniVgo2
                     continue;
                 }
 
+#if UNITY_6000_4_OR_NEWER
+                EntityId meshEntityId = mesh.GetEntityId();
+
+                if (meshList.Exists(m => m.GetEntityId() == meshEntityId))
+                {
+                    continue;
+                }
+#else
                 int meshInstanceId = mesh.GetInstanceID();
 
                 if (meshList.Exists(m => m.GetInstanceID() == meshInstanceId))
                 {
                     continue;
                 }
-
+#endif
                 meshList.Add(mesh);
             }
 

@@ -18,7 +18,11 @@ namespace NewtonVgo
     {
         /// <summary>The instance ID of texture.</summary>
         [JsonIgnore]
+#if UNITY_6000_4_OR_NEWER
+        public ulong id = 0;
+#else
         public int id = -1;
+#endif
 
         /// <summary>The user-defined name of this object.</summary>
         [JsonProperty("name")]

@@ -284,6 +284,11 @@
             "define": "ORG_NUGET_SYSTEM_BUFFERS_4_5_1"
         },
         {
+            "name": "org.nuget.system.buffers",
+            "expression": "[4.6,4.7)",
+            "define": "ORG_NUGET_SYSTEM_BUFFERS_4_6_0_OR_NEWER"
+        },
+        {
             "name": "org.nuget.system.memory",
             "expression": "[4.5.0]",
             "define": "ORG_NUGET_SYSTEM_MEMORY_4_5_0"
@@ -314,6 +319,11 @@
             "define": "ORG_NUGET_SYSTEM_MEMORY_4_5_5"
         },
         {
+            "name": "org.nuget.system.memory",
+            "expression": "[4.6,4.7)",
+            "define": "ORG_NUGET_SYSTEM_MEMORY_4_6_0_OR_NEWER"
+        },
+        {
             "name": "org.nuget.system.numerics.vectors",
             "expression": "[4.3.0]",
             "define": "ORG_NUGET_SYSTEM_NUMERICS_VECTORS_4_3_0"
@@ -327,6 +337,11 @@
             "name": "org.nuget.system.numerics.vectors",
             "expression": "[4.5.0]",
             "define": "ORG_NUGET_SYSTEM_NUMERICS_VECTORS_4_5_0"
+        },
+        {
+            "name": "org.nuget.system.numerics.vectors",
+            "expression": "[4.6,4.7)",
+            "define": "ORG_NUGET_SYSTEM_NUMERICS_VECTORS_4_6_0_OR_NEWER"
         },
         {
             "name": "org.nuget.system.runtime.compilerservices.unsafe",
@@ -362,6 +377,11 @@
             "name": "org.nuget.system.runtime.compilerservices.unsafe",
             "expression": "[6.0.0]",
             "define": "ORG_NUGET_SYSTEM_RUNTIME_COMPILERSERVICES_UNSAFE_6_0_0"
+        },
+        {
+            "name": "org.nuget.system.runtime.compilerservices.unsafe",
+            "expression": "[6.1,6.2)",
+            "define": "ORG_NUGET_SYSTEM_RUNTIME_COMPILERSERVICES_UNSAFE_6_1_0_OR_NEWER"
         }
     ]
 }

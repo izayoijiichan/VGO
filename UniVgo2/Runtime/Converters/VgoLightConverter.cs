@@ -143,7 +143,11 @@ namespace UniVgo2.Converters
                     {
                         case UnityEngine.LightType.Spot:
                         case UnityEngine.LightType.Point:
+#if UNITY_6000_4_OR_NEWER
+                            vgoLight.shadowRadius = light.shapeRadius;
+#else
                             vgoLight.shadowRadius = light.shadowRadius;
+#endif
                             break;
                         case UnityEngine.LightType.Directional:
                             vgoLight.shadowAngle = light.shadowAngle;
@@ -152,7 +156,11 @@ namespace UniVgo2.Converters
                         case UnityEngine.LightType.Pyramid:
                         case UnityEngine.LightType.Box:
                         case UnityEngine.LightType.Tube:
+#if UNITY_6000_4_OR_NEWER
+                            vgoLight.shadowRadius = light.shapeRadius;
+#else
                             vgoLight.shadowRadius = light.shadowRadius;
+#endif
                             break;
 #endif
                         default:
@@ -299,7 +307,11 @@ namespace UniVgo2.Converters
                     {
                         case NewtonVgo.LightType.Spot:
                         case NewtonVgo.LightType.Point:
+#if UNITY_6000_4_OR_NEWER
+                            light.shapeRadius = vgoLight.shadowRadius;
+#else
                             light.shadowRadius = vgoLight.shadowRadius;
+#endif
                             break;
                         case NewtonVgo.LightType.Directional:
                             light.shadowAngle = vgoLight.shadowAngle;

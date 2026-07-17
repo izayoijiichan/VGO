@@ -1,5 +1,10 @@
 # Change Log
 
+## [2.5.23] - 2026-07-18
+
+- Features
+  - Unity 6000.5 is now supported.
+
 ## [2.5.22] - 2024-11-04
 
 - Features
