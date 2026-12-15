@@ -3,7 +3,7 @@
 // @Class     : ImageConverter
 // ----------------------------------------------------------------------
 #nullable enable
-#if SIXLABORS_IMAGESHARP_2_OR_NEWER
+#if UNIVGO_ENABLE_SIXLABORS_IMAGESHARP_2
 namespace UniVgo2.Converters
 {
     using NewtonVgo;

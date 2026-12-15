@@ -43,8 +43,13 @@
         },
         {
             "name": "com.izayoi.liltoon.shader.utility",
-            "expression": "[1.0,2.0)",
-            "define": "IZAYOI_LILTOON_UTILITY_1_0_OR_NEWER"
+            "expression": "1.0.0",
+            "define": "IZAYOI_LILTOON_SHADER_UTILITY_1_0_OR_NEWER"
+        },
+        {
+            "name": "com.izayoi.liltoon.shader.utility",
+            "expression": "2.0.0",
+            "define": "IZAYOI_LILTOON_SHADER_UTILITY_2_0_OR_NEWER"
         },
         {
             "name": "com.izayoi.nova.shader.utility",
@@ -63,7 +68,7 @@
         },
         {
             "name": "com.vrmc.gltf",
-            "expression": "[0.125.0,1.0)",
+            "expression": "0.125.0",
             "define": "VRMC_GLTF_0_125_OR_NEWER"
         },
         {
@@ -73,7 +78,7 @@
         },
         {
             "name": "com.vrmc.univrm",
-            "expression": "[0.125.0,1.0)",
+            "expression": "0.125.0",
             "define": "VRMC_UNIVRM0_0_125_OR_NEWER"
         },
         {
@@ -83,7 +88,7 @@
         },
         {
             "name": "com.vrmc.vrm",
-            "expression": "[0.125.0,1.0)",
+            "expression": "0.125.0",
             "define": "VRMC_UNIVRM1_0_125_OR_NEWER"
         },
         {
@@ -93,22 +98,22 @@
         },
         {
             "name": "com.vrmc.vrmshaders",
-            "expression": "[0.72.0,0.79.0]",
+            "expression": "0.72.0",
             "define": "VRMC_VRMSHADERS_0_72_OR_NEWER"
         },
         {
             "name": "com.vrmc.vrmshaders",
-            "expression": "[0.79.0,0.84.0]",
+            "expression": "0.79.0",
             "define": "VRMC_VRMSHADERS_0_79_OR_NEWER"
         },
         {
             "name": "com.vrmc.vrmshaders",
-            "expression": "[0.85.0,0.103.0]",
+            "expression": "0.85.0",
             "define": "VRMC_VRMSHADERS_0_85_OR_NEWER"
         },
         {
             "name": "com.vrmc.vrmshaders",
-            "expression": "[0.104,0.124.2]",
+            "expression": "0.104.0",
             "define": "VRMC_VRMSHADERS_0_104_OR_NEWER"
         },
         {
@@ -138,33 +143,83 @@
         },
         {
             "name": "jp.lilxyzw.liltoon",
-            "expression": "[1.3,1.4)",
+            "expression": "1.3",
             "define": "LILTOON_1_3_0_OR_NEWER"
         },
         {
             "name": "jp.lilxyzw.liltoon",
-            "expression": "[1.4,1.5)",
+            "expression": "1.4",
             "define": "LILTOON_1_4_0_OR_NEWER"
         },
         {
             "name": "jp.lilxyzw.liltoon",
-            "expression": "[1.5,1.6)",
+            "expression": "1.5",
             "define": "LILTOON_1_5_0_OR_NEWER"
         },
         {
             "name": "jp.lilxyzw.liltoon",
-            "expression": "[1.6,1.7)",
+            "expression": "1.6",
             "define": "LILTOON_1_6_0_OR_NEWER"
         },
         {
             "name": "jp.lilxyzw.liltoon",
-            "expression": "[1.7,1.8)",
+            "expression": "1.7",
             "define": "LILTOON_1_7_0_OR_NEWER"
+        },
+        {
+            "name": "jp.lilxyzw.liltoon",
+            "expression": "1.8",
+            "define": "LILTOON_1_8_0_OR_NEWER"
+        },
+        {
+            "name": "jp.lilxyzw.liltoon",
+            "expression": "1.9",
+            "define": "LILTOON_1_9_0_OR_NEWER"
+        },
+        {
+            "name": "jp.lilxyzw.liltoon",
+            "expression": "1.10",
+            "define": "LILTOON_1_10_0_OR_NEWER"
+        },
+        {
+            "name": "jp.lilxyzw.liltoon",
+            "expression": "2.0",
+            "define": "LILTOON_2_0_0_OR_NEWER"
+        },
+        {
+            "name": "jp.lilxyzw.liltoon",
+            "expression": "2.1",
+            "define": "LILTOON_2_1_0_OR_NEWER"
+        },
+        {
+            "name": "jp.lilxyzw.liltoon",
+            "expression": "2.2",
+            "define": "LILTOON_2_2_0_OR_NEWER"
+        },
+        {
+            "name": "jp.lilxyzw.liltoon",
+            "expression": "2.3",
+            "define": "LILTOON_2_3_0_OR_NEWER"
+        },
+        {
+            "name": "jp.lilxyzw.liltoon",
+            "expression": "[1.0,2.0)",
+            "define": "UNIVGO_ENABLE_LILTOON_1"
+        },
+        {
+            "name": "jp.lilxyzw.liltoon",
+            "expression": "[2.0,3.0)",
+            "define": "UNIVGO_ENABLE_LILTOON_2"
+        },
+        {
+            "name": "org.nuget.sixlabors.imagesharp",
+            "expression": "2.0",
+            "define": "SIXLABORS_IMAGESHARP_2_OR_NEWER"
         },
         {
             "name": "org.nuget.sixlabors.imagesharp",
             "expression": "[2.0,3.0)",
-            "define": "SIXLABORS_IMAGESHARP_2_OR_NEWER"
+            "define": "UNIVGO_ENABLE_SIXLABORS_IMAGESHARP_2"
         }
     ]
 }

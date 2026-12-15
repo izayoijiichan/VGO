@@ -21,9 +21,11 @@ ___
 |Unity 6000.2|○|○|○|未確認|未確認|未確認|
 |Unity 6000.3|○|○|○|○|未確認|未確認|
 |Unity 6000.4|○|○|○|未確認|未確認|未確認|
-|Unity 6000.5|○|○|○|未確認|未確認|未確認|
+|Unity 6000.5|○|○|○|○|未確認|未確認|
+|Unity 6000.6|○|○|○|○|未確認|未確認|
+|Unity 6000.7|○|○|○|○|未確認|未確認|
 
-2026年7月の時点では `Unity 6000.5` の `Windows`、`.NET Standard 2.1` 環境にて開発＆確認を行っています。
+2026年12月の時点では `Unity 6000.7` の `Windows`、`.NET Standard 2.1` 環境にて開発＆確認を行っています。
 
 ### 必要パッケージ
 
@@ -36,7 +38,7 @@ ___
 |com.unity.nuget.newtonsoft-json|Unity Technologies|Nuget|13.0.2|3.2.2|2025年10月27日|
 |com.izayoi.unishaders|IzayoiJiichan|GitHub||1.6.1|2023年8月1日|
 |com.izayoi.vgospringbone|IzayoiJiichan|GitHub||1.1.2|2022年8月24日|
-|com.izayoi.univgo|IzayoiJiichan|GitHub|VGO 2.5|2.5.23|2026年7月18日|
+|com.izayoi.univgo|IzayoiJiichan|GitHub|VGO 2.5|2.5.24|2026年12月16日|
 
 #### 追加パッケージ
 
@@ -44,10 +46,10 @@ ___
 
 |パッケージ名|所有者|リポジトリー|仕様バージョン|プログラム バージョン|リリース日|備考|
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
-|com.izayoi.liltoon.shader.utility|IzayoiJiichan|GitHub||1.7.0|2024年1月18日||
+|com.izayoi.liltoon.shader.utility|IzayoiJiichan|GitHub||2.3.4|2026年6月30日||
 |com.izayoi.nova.shader.utility|IzayoiJiichan|GitHub||2.4.0|2024年11月4日||
 |jp.co.cyberagent.nova|Cyber Agent|GitHub||2.4.0|2024年10月11日||
-|jp.lilxyzw.liltoon|lilxyzw|GitHub||1.7.3|2024年8月8日||
+|jp.lilxyzw.liltoon|lilxyzw|GitHub||2.3.4|2026年6月25日||
 |com.vrmc.vrmshaders|vrm-c|GitHub||0.124.2|2024年7月23日||
 |org.nuget.sixlabors.imagesharp|SixLabors|Unity NuGet||2.1.5|2023年8月14日|for WebP|
 |com.unity.render-pipelines.universal|Unity Technologies|Unity Registry||14.0.0|2021年11月17日|URP only|
@@ -65,10 +67,7 @@ ___
 
 |unity version|rendering pipeline|link|
 |:--|:--:|:--:|
-|2021.3.0f1|BRP|[Link](https://github.com/izayoijiichan/univgo2.sample.unity.project/tree/unity2021.3.brp)|
-|2021.3.0f1|URP|[Link](https://github.com/izayoijiichan/univgo2.sample.unity.project/tree/unity2021.3.urp)|
-|2021.3.0f1|HDRP|[Link](https://github.com/izayoijiichan/univgo2.sample.unity.project/tree/unity2021.3.hdrp)|
-|2022.3.0f1|BRP|[Link](https://github.com/izayoijiichan/univgo2.sample.unity.project/tree/unity2022.3.brp)|
+|6000.5.0f1|URP|[Link](https://github.com/izayoijiichan/univgo2.sample.unity.project/tree/unity6.5.urp/v2.5.23)|
 
 #### 2. Unity Editor のインストール
 
@@ -113,7 +112,7 @@ UniVGOを使用するために、以下の設定を追加してください。
 {
   "dependencies": {
     "com.izayoi.unishaders": "https://github.com/izayoijiichan/UniShaders.git#v1.6.1",
-    "com.izayoi.univgo": "https://github.com/izayoijiichan/VGO.git#v2.5.23",
+    "com.izayoi.univgo": "https://github.com/izayoijiichan/VGO.git#v2.5.24",
     "com.izayoi.vgospringbone": "https://github.com/izayoijiichan/VgoSpringBone.git#v1.1.2",
     "com.unity.nuget.newtonsoft-json": "3.2.2",
   }
@@ -127,8 +126,8 @@ lilToon を使用する場合、以下の行を追加してください。
 ```json
 {
   "dependencies": {
-    "com.izayoi.liltoon.shader.utility": "https://github.com/izayoijiichan/lilToonShaderUtility.git#v1.7.0",
-    "jp.lilxyzw.liltoon": "https://github.com/lilxyzw/lilToon.git?path=Assets/lilToon#1.7.3",
+    "com.izayoi.liltoon.shader.utility": "https://github.com/izayoijiichan/lilToonShaderUtility.git#v2.3.4",
+    "jp.lilxyzw.liltoon": "https://github.com/lilxyzw/lilToon.git?path=Assets/lilToon#2.3.4",
   }
 }
 ```
@@ -241,27 +240,8 @@ URPを使用する場合、"com.unity.render-pipelines.universal" の行を追�
 - [Universal RP 17.3 for Unity 6000.3](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.3/changelog/CHANGELOG.html)
 - [Universal RP 17.4 for Unity 6000.4](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.4/changelog/CHANGELOG.html)
 - [Universal RP 17.5 for Unity 6000.5](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.5/changelog/CHANGELOG.html)
-
-HDRPを使用する場合、"com.unity.render-pipelines.high-definition" の行を追加してください。
-
-```json
-{
-  "dependencies": {
-    "com.unity.render-pipelines.high-definition": "17.5.0",
-  }
-}
-```
-
-- [High Definition RP 12.1 for Unity 2021.3](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@12.1/changelog/CHANGELOG.html)
-- [High Definition RP 14.0 for Unity 2022.3](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@14.0/changelog/CHANGELOG.html)
-- [High Definition RP 15.0 for Unity 2023.1](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@15.0/changelog/CHANGELOG.html)
-- [High Definition RP 16.0 for Unity 2023.2](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@16.0/changelog/CHANGELOG.html)
-- [High Definition RP 17.0 for Unity 6000.0](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/changelog/CHANGELOG.html)
-- [High Definition RP 17.1 for Unity 6000.1](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.1/changelog/CHANGELOG.html)
-- [High Definition RP 17.2 for Unity 6000.2](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.2/changelog/CHANGELOG.html)
-- [High Definition RP 17.3 for Unity 6000.3](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.3/changelog/CHANGELOG.html)
-- [High Definition RP 17.4 for Unity 6000.4](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.4/changelog/CHANGELOG.html)
-- [High Definition RP 17.5 for Unity 6000.5](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.5/changelog/CHANGELOG.html)
+- [Universal RP 17.6 for Unity 6000.6](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.6/changelog/CHANGELOG.html)
+- [Universal RP 17.7 for Unity 6000.7](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.7/changelog/CHANGELOG.html)
 
 ### インストール完了の確認
 
@@ -327,32 +307,32 @@ ___
 
 |UniVRM|UniVGO|min Unity|
 |:---:|:---:|:---:|
-|0.100.0|2.5.23|2020.3|
-|0.101.0|2.5.23|2020.3|
-|0.102.0|2.5.23|2020.3|
-|0.103.2|2.5.23|2020.3|
-|0.104.2|2.5.23|2020.3|
-|0.105.0|2.5.23|2020.3|
-|0.106.0|2.5.23|2020.3|
-|0.107.2|2.5.23|2020.3|
-|0.108.0|2.5.23|2020.3|
-|0.109.0|2.5.23|2020.3|
-|0.110.0|2.5.23|2020.3|
-|0.111.0|2.5.23|2020.3|
-|0.112.0|2.5.23|2021.3|
-|0.113.0|2.5.23|2021.3|
-|0.114.0|2.5.23|2021.3|
-|0.115.0|2.5.23|2021.3|
-|0.116.0|2.5.23|2021.3|
-|0.117.0|2.5.23|2021.3|
-|0.118.0|2.5.23|2021.3|
-|0.119.0|2.5.23|2021.3|
-|0.120.0|2.5.23|2021.3|
-|0.121.0|2.5.23|2021.3|
-|0.122.0|2.5.23|2021.3|
-|0.123.0|2.5.23|2021.3|
-|0.124.2|2.5.23|2021.3|
-|0.125.0|2.5.23|2021.3|
+|0.100.0|2.5.24|2020.3|
+|0.101.0|2.5.24|2020.3|
+|0.102.0|2.5.24|2020.3|
+|0.103.2|2.5.24|2020.3|
+|0.104.2|2.5.24|2020.3|
+|0.105.0|2.5.24|2020.3|
+|0.106.0|2.5.24|2020.3|
+|0.107.2|2.5.24|2020.3|
+|0.108.0|2.5.24|2020.3|
+|0.109.0|2.5.24|2020.3|
+|0.110.0|2.5.24|2020.3|
+|0.111.0|2.5.24|2020.3|
+|0.112.0|2.5.24|2021.3|
+|0.113.0|2.5.24|2021.3|
+|0.114.0|2.5.24|2021.3|
+|0.115.0|2.5.24|2021.3|
+|0.116.0|2.5.24|2021.3|
+|0.117.0|2.5.24|2021.3|
+|0.118.0|2.5.24|2021.3|
+|0.119.0|2.5.24|2021.3|
+|0.120.0|2.5.24|2021.3|
+|0.121.0|2.5.24|2021.3|
+|0.122.0|2.5.24|2021.3|
+|0.123.0|2.5.24|2021.3|
+|0.124.2|2.5.24|2021.3|
+|0.125.0|2.5.24|2021.3|
 
 `<Project>/Packages/package.json` に以下の記述を行います。  
 
@@ -395,7 +375,7 @@ https://github.com/izayoijiichan/VGO/wiki/How-to-use-UniVRM-and-UniVGO-together
 |2022.3.0f1|BRP|UniVGO + UniVRM|[Link](https://github.com/izayoijiichan/univgo2.sample.unity.project/tree/unity2022.3.brp.univrm)|
 
 ___
-最終更新日：2026年7月18日  
+最終更新日：2026年12月16日  
 編集者：十六夜おじいちゃん
 
 *Copyright (C) 2020 Izayoi Jiichan. All Rights Reserved.*

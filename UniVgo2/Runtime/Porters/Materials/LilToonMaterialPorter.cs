@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Porters
 {
-#if IZAYOI_LILTOON_UTILITY_1_0_OR_NEWER
+#if IZAYOI_LILTOON_SHADER_UTILITY_1_0_OR_NEWER
     using LilToonShader;
     using LilToonShader.Extensions;
 #endif
@@ -40,7 +40,7 @@ namespace UniVgo2.Porters
         {
             switch (material.shader.name)
             {
-#if IZAYOI_LILTOON_UTILITY_1_0_OR_NEWER
+#if IZAYOI_LILTOON_SHADER_UTILITY_1_0_OR_NEWER
                 // Opaque
                 case ShaderName.Lil_LilToon:
                     return CreateVgoMaterialFromLilToon(material, vgoStorage, LilShaderType.Normal, LilRenderingMode.Opaque);
@@ -193,7 +193,7 @@ namespace UniVgo2.Porters
 
         #endregion
 
-#if IZAYOI_LILTOON_UTILITY_1_0_OR_NEWER
+#if IZAYOI_LILTOON_SHADER_UTILITY_1_0_OR_NEWER
 
         #region Protected Methods (Export)
 
@@ -600,7 +600,7 @@ namespace UniVgo2.Porters
         /// <returns>A lilToon material.</returns>
         public override Material CreateMaterialAsset(in VgoMaterial vgoMaterial, in Shader shader, in List<Texture?> allTextureList)
         {
-#if IZAYOI_LILTOON_UTILITY_1_0_OR_NEWER
+#if IZAYOI_LILTOON_SHADER_UTILITY_1_0_OR_NEWER
             if ((shader.name.Contains("lilToon") == false) &&
                 (shader.name.StartsWith("Hidden/ltspass") == false))
             {

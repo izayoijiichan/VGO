@@ -21,9 +21,11 @@ ___
 |Unity 6000.2|OK|OK|OK|unconfirmed|unconfirmed|unconfirmed|
 |Unity 6000.3|OK|OK|OK|OK|unconfirmed|unconfirmed|
 |Unity 6000.4|OK|OK|OK|unconfirmed|unconfirmed|unconfirmed|
-|Unity 6000.5|OK|OK|OK|unconfirmed|unconfirmed|unconfirmed|
+|Unity 6000.5|OK|OK|OK|OK|unconfirmed|unconfirmed|
+|Unity 6000.6|OK|OK|OK|OK|unconfirmed|unconfirmed|
+|Unity 6000.7|OK|OK|OK|OK|unconfirmed|unconfirmed|
 
-As of July of 2026, we are developing and confirming in `Unity 6000.5`, `Windows`, `.NET Standard 2.1` environment.
+As of December of 2026, we are developing and confirming in `Unity 6000.7`, `Windows`, `.NET Standard 2.1` environment.
 
 ### Required package
 
@@ -36,7 +38,7 @@ This package is required for any Unity version.
 |com.unity.nuget.newtonsoft-json|Unity Technologies|Nuget|13.0.2|3.2.2|27 Oct, 2025|
 |com.izayoi.unishaders|IzayoiJiichan|GitHub||1.6.1|1 Aug, 2023|
 |com.izayoi.vgospringbone|IzayoiJiichan|GitHub||1.1.2|24 Aug, 2022|
-|com.izayoi.univgo|IzayoiJiichan|GitHub|VGO 2.5|2.5.23|18 Jul, 2026|
+|com.izayoi.univgo|IzayoiJiichan|GitHub|VGO 2.5|2.5.24|16 Dec, 2026|
 
 #### Additional Packages
 
@@ -44,10 +46,10 @@ Add if necessary.
 
 |package name|owner|Repository|specification version|program version|release date|remarks|
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
-|com.izayoi.liltoon.shader.utility|IzayoiJiichan|GitHub||1.7.0|18 Jan, 2024||
+|com.izayoi.liltoon.shader.utility|IzayoiJiichan|GitHub||2.3.4|30 Jun, 2025||
 |com.izayoi.nova.shader.utility|IzayoiJiichan|GitHub||2.4.0|4 Nov, 2024||
 |jp.co.cyberagent.nova|Cyber Agent|GitHub||2.4.0|11, Oct, 2024||
-|jp.lilxyzw.liltoon|lilxyzw|GitHub||1.7.3|8 Aug, 2024||
+|jp.lilxyzw.liltoon|lilxyzw|GitHub||2.3.4|25 Jul, 2025||
 |com.vrmc.vrmshaders|vrm-c|GitHub||0.124.2|23 Jul, 2024||
 |org.nuget.sixlabors.imagesharp|SixLabors|Unity NuGet||2.1.5|14 Aug, 2023|for WebP|
 |com.unity.render-pipelines.universal|Unity Technologies|Unity Registry||14.0.0|17 Nov, 2021|URP only|
@@ -65,10 +67,7 @@ Download the UniVGO sample project.
 
 |unity version|rendering pipeline|link|
 |:--|:--:|:--:|
-|2021.3.0f1|BRP|[Link](https://github.com/izayoijiichan/univgo2.sample.unity.project/tree/unity2021.3.brp)|
-|2021.3.0f1|URP|[Link](https://github.com/izayoijiichan/univgo2.sample.unity.project/tree/unity2021.3.urp)|
-|2021.3.0f1|HDRP|[Link](https://github.com/izayoijiichan/univgo2.sample.unity.project/tree/unity2021.3.hdrp)|
-|2022.3.0f1|BRP|[Link](https://github.com/izayoijiichan/univgo2.sample.unity.project/tree/unity2022.3.brp)|
+|6000.5.0f1|URP|[Link](https://github.com/izayoijiichan/univgo2.sample.unity.project/tree/unity6.5.urp/v2.5.23)|
 
 #### 2. Install Unity Editor
 
@@ -113,7 +112,7 @@ To use UniVGO, add the following settings.
 {
   "dependencies": {
     "com.izayoi.unishaders": "https://github.com/izayoijiichan/UniShaders.git#v1.6.1",
-    "com.izayoi.univgo": "https://github.com/izayoijiichan/VGO.git#v2.5.23",
+    "com.izayoi.univgo": "https://github.com/izayoijiichan/VGO.git#v2.5.24",
     "com.izayoi.vgospringbone": "https://github.com/izayoijiichan/VgoSpringBone.git#v1.1.2",
     "com.unity.nuget.newtonsoft-json": "3.2.2",
   }
@@ -127,8 +126,8 @@ If you want to use lilToon, add the following line.
 ```json
 {
   "dependencies": {
-    "com.izayoi.liltoon.shader.utility": "https://github.com/izayoijiichan/lilToonShaderUtility.git#v1.7.0",
-    "jp.lilxyzw.liltoon": "https://github.com/lilxyzw/lilToon.git?path=Assets/lilToon#1.7.3",
+    "com.izayoi.liltoon.shader.utility": "https://github.com/izayoijiichan/lilToonShaderUtility.git#v2.3.4",
+    "jp.lilxyzw.liltoon": "https://github.com/lilxyzw/lilToon.git?path=Assets/lilToon#2.3.4",
   }
 }
 ```
@@ -241,27 +240,8 @@ If you want to use URP, append the line "com.unity.render-pipelines.universal".
 - [Universal RP 17.3 for Unity 6000.3](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.3/changelog/CHANGELOG.html)
 - [Universal RP 17.4 for Unity 6000.4](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.4/changelog/CHANGELOG.html)
 - [Universal RP 17.5 for Unity 6000.5](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.5/changelog/CHANGELOG.html)
-
-If you want to use HDRP, append the line "com.unity.render-pipelines.high-definition".
-
-```json
-{
-  "dependencies": {
-    "com.unity.render-pipelines.high-definition": "17.5.0",
-  }
-}
-```
-
-- [High Definition RP 12.1 for Unity 2021.3](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@12.1/changelog/CHANGELOG.html)
-- [High Definition RP 14.0 for Unity 2022.3](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@14.0/changelog/CHANGELOG.html)
-- [High Definition RP 15.0 for Unity 2023.1](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@15.0/changelog/CHANGELOG.html)
-- [High Definition RP 16.0 for Unity 2023.2](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@16.0/changelog/CHANGELOG.html)
-- [High Definition RP 17.0 for Unity 6000.0](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/changelog/CHANGELOG.html)
-- [High Definition RP 17.1 for Unity 6000.1](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.1/changelog/CHANGELOG.html)
-- [High Definition RP 17.2 for Unity 6000.2](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.2/changelog/CHANGELOG.html)
-- [High Definition RP 17.3 for Unity 6000.3](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.3/changelog/CHANGELOG.html)
-- [High Definition RP 17.4 for Unity 6000.4](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.4/changelog/CHANGELOG.html)
-- [High Definition RP 17.5 for Unity 6000.5](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.5/changelog/CHANGELOG.html)
+- [Universal RP 17.6 for Unity 6000.6](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.6/changelog/CHANGELOG.html)
+- [Universal RP 17.7 for Unity 6000.7](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.7/changelog/CHANGELOG.html)
 
 ### Confirmation of installation completion
 
@@ -326,32 +306,32 @@ The version combinations are as follows.
 
 |UniVRM|UniVGO|min Unity|
 |:---:|:---:|:---:|
-|0.100.0|2.5.23|2020.3|
-|0.101.0|2.5.23|2020.3|
-|0.102.0|2.5.23|2020.3|
-|0.103.2|2.5.23|2020.3|
-|0.104.2|2.5.23|2020.3|
-|0.105.0|2.5.23|2020.3|
-|0.106.0|2.5.23|2020.3|
-|0.107.2|2.5.23|2020.3|
-|0.108.0|2.5.23|2020.3|
-|0.109.0|2.5.23|2020.3|
-|0.110.0|2.5.23|2020.3|
-|0.111.0|2.5.23|2020.3|
-|0.112.0|2.5.23|2021.3|
-|0.113.0|2.5.23|2021.3|
-|0.114.0|2.5.23|2021.3|
-|0.115.0|2.5.23|2021.3|
-|0.116.0|2.5.23|2021.3|
-|0.117.0|2.5.23|2021.3|
-|0.118.0|2.5.23|2021.3|
-|0.119.0|2.5.23|2021.3|
-|0.120.0|2.5.23|2021.3|
-|0.121.0|2.5.23|2021.3|
-|0.122.0|2.5.23|2021.3|
-|0.123.0|2.5.23|2021.3|
-|0.124.2|2.5.23|2021.3|
-|0.125.0|2.5.23|2021.3|
+|0.100.0|2.5.24|2020.3|
+|0.101.0|2.5.24|2020.3|
+|0.102.0|2.5.24|2020.3|
+|0.103.2|2.5.24|2020.3|
+|0.104.2|2.5.24|2020.3|
+|0.105.0|2.5.24|2020.3|
+|0.106.0|2.5.24|2020.3|
+|0.107.2|2.5.24|2020.3|
+|0.108.0|2.5.24|2020.3|
+|0.109.0|2.5.24|2020.3|
+|0.110.0|2.5.24|2020.3|
+|0.111.0|2.5.24|2020.3|
+|0.112.0|2.5.24|2021.3|
+|0.113.0|2.5.24|2021.3|
+|0.114.0|2.5.24|2021.3|
+|0.115.0|2.5.24|2021.3|
+|0.116.0|2.5.24|2021.3|
+|0.117.0|2.5.24|2021.3|
+|0.118.0|2.5.24|2021.3|
+|0.119.0|2.5.24|2021.3|
+|0.120.0|2.5.24|2021.3|
+|0.121.0|2.5.24|2021.3|
+|0.122.0|2.5.24|2021.3|
+|0.123.0|2.5.24|2021.3|
+|0.124.2|2.5.24|2021.3|
+|0.125.0|2.5.24|2021.3|
 
 Write the following in `<Project> /Packages/package.json`.
 
@@ -394,7 +374,7 @@ https://github.com/izayoijiichan/VGO/wiki/How-to-use-UniVRM-and-UniVGO-together
 |2022.3.0f1|BRP|UniVGO + UniVRM|[Link](https://github.com/izayoijiichan/univgo2.sample.unity.project/tree/unity2022.3.brp.univrm)|
 
 ___
-Last updated: 18 July, 2026  
+Last updated: 16 Dec, 2026  
 Editor: Izayoi Jiichan
 
 *Copyright (C) 2020 Izayoi Jiichan. All Rights Reserved.*

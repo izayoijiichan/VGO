@@ -1,5 +1,11 @@
 # Change Log
 
+## [2.5.24] - 2026-12-16
+
+- Features
+  - Unity 6000.7 is now supported.
+  - lilToon shader version 2.3.4 is now supported.
+
 ## [2.5.23] - 2026-07-18
 
 - Features
