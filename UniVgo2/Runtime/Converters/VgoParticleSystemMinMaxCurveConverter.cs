@@ -5,8 +5,8 @@
 #nullable enable
 namespace UniVgo2.Converters
 {
-    using NewtonVgo;
-    using NewtonVgo.Schema.ParticleSystems;
+    using global::Vgo.Core;
+    using global::Vgo.Core.Schema.ParticleSystems;
     using System;
     using static UnityEngine.ParticleSystem;
 
@@ -27,14 +27,14 @@ namespace UniVgo2.Converters
                 case UnityEngine.ParticleSystemCurveMode.Constant:
                     return new VGO_PS_MinMaxCurve()
                     {
-                        mode = NewtonVgo.ParticleSystemCurveMode.Constant,
+                        mode = global::Vgo.Core.ParticleSystemCurveMode.Constant,
                         constant = minMaxCurve.constant,
                     };
 
                 case UnityEngine.ParticleSystemCurveMode.Curve:
                     return new VGO_PS_MinMaxCurve()
                     {
-                        mode = NewtonVgo.ParticleSystemCurveMode.Curve,
+                        mode = global::Vgo.Core.ParticleSystemCurveMode.Curve,
                         curveMultiplier = minMaxCurve.curveMultiplier,
                         curve = VgoAnimationCurveConverter.CreateOrDefaultFrom(minMaxCurve.curve),
                     };
@@ -42,7 +42,7 @@ namespace UniVgo2.Converters
                 case UnityEngine.ParticleSystemCurveMode.TwoCurves:
                     return new VGO_PS_MinMaxCurve()
                     {
-                        mode = NewtonVgo.ParticleSystemCurveMode.TwoCurves,
+                        mode = global::Vgo.Core.ParticleSystemCurveMode.TwoCurves,
                         curveMultiplier = minMaxCurve.curveMultiplier,
                         curveMin = VgoAnimationCurveConverter.CreateOrDefaultFrom(minMaxCurve.curveMin),
                         curveMax = VgoAnimationCurveConverter.CreateOrDefaultFrom(minMaxCurve.curveMax),
@@ -51,7 +51,7 @@ namespace UniVgo2.Converters
                 case UnityEngine.ParticleSystemCurveMode.TwoConstants:
                     return new VGO_PS_MinMaxCurve()
                     {
-                        mode = NewtonVgo.ParticleSystemCurveMode.TwoConstants,
+                        mode = global::Vgo.Core.ParticleSystemCurveMode.TwoConstants,
                         constantMin = minMaxCurve.constantMin,
                         constantMax = minMaxCurve.constantMax,
                     };
@@ -81,23 +81,23 @@ namespace UniVgo2.Converters
 
             switch (vgoMinMaxCurve.mode)
             {
-                case NewtonVgo.ParticleSystemCurveMode.Constant:
+                case global::Vgo.Core.ParticleSystemCurveMode.Constant:
                     return new MinMaxCurve(constant: vgoMinMaxCurve.constant);
 
-                case NewtonVgo.ParticleSystemCurveMode.Curve:
+                case global::Vgo.Core.ParticleSystemCurveMode.Curve:
                     return new MinMaxCurve(
                         multiplier: vgoMinMaxCurve.curveMultiplier,
                         curve: VgoAnimationCurveConverter.CreateAnimationCurveOrDefault(vgoMinMaxCurve.curve)
                     );
 
-                case NewtonVgo.ParticleSystemCurveMode.TwoCurves:
+                case global::Vgo.Core.ParticleSystemCurveMode.TwoCurves:
                     return new MinMaxCurve(
                         multiplier: vgoMinMaxCurve.curveMultiplier,
                         min: VgoAnimationCurveConverter.CreateAnimationCurveOrDefault(vgoMinMaxCurve.curveMin),
                         max: VgoAnimationCurveConverter.CreateAnimationCurveOrDefault(vgoMinMaxCurve.curveMax)
                     );
 
-                case NewtonVgo.ParticleSystemCurveMode.TwoConstants:
+                case global::Vgo.Core.ParticleSystemCurveMode.TwoConstants:
                     return new MinMaxCurve(
                         min: vgoMinMaxCurve.constantMin,
                         max: vgoMinMaxCurve.constantMax

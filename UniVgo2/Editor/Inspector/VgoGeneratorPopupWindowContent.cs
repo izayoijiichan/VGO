@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Editor
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using UnityEditor;
     using UnityEngine;
 

@@ -6,7 +6,7 @@
 #if UNIVGO_ENABLE_UNIGLTF_UNIUNLIT
 namespace UniVgo2
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System.Collections.Generic;
     using UniGLTF.UniUnlit;
     using UnityEngine;

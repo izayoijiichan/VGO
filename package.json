@@ -2,7 +2,7 @@
   "name": "com.izayoi.univgo",
   "displayName": "UniVGO",
   "description": "UniVGO is a package that can handle VGO files in Unity.",
-  "version": "2.5.24",
+  "version": "2.5.25",
   "keywords": [
     "3d-model",
     "model-format",

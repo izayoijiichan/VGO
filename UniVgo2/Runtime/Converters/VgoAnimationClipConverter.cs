@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Converters
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System;
     using System.Collections.Generic;
     using System.Linq;
@@ -29,7 +29,7 @@ namespace UniVgo2.Converters
                 name = animationClip.name,
                 legacy = animationClip.legacy,
                 localBounds = VgoBoundsConverter.CreateFrom(animationClip.localBounds, geometryCoordinate),
-                wrapMode = (NewtonVgo.WrapMode)animationClip.wrapMode,
+                wrapMode = (global::Vgo.Core.WrapMode)animationClip.wrapMode,
             };
 
 #if UNITY_EDITOR

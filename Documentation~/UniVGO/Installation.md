@@ -38,7 +38,7 @@ This package is required for any Unity version.
 |com.unity.nuget.newtonsoft-json|Unity Technologies|Nuget|13.0.2|3.2.2|27 Oct, 2025|
 |com.izayoi.unishaders|IzayoiJiichan|GitHub||1.6.1|1 Aug, 2023|
 |com.izayoi.vgospringbone|IzayoiJiichan|GitHub||1.1.2|24 Aug, 2022|
-|com.izayoi.univgo|IzayoiJiichan|GitHub|VGO 2.5|2.5.24|16 Dec, 2026|
+|com.izayoi.univgo|IzayoiJiichan|GitHub|VGO 2.5|2.5.25|18 Dec, 2026|
 
 #### Additional Packages
 
@@ -110,10 +110,17 @@ To use UniVGO, add the following settings.
 
 ```json
 {
+  "scopedRegistries": [
+    {
+      "name": "OpenUPM",
+      "url": "https://package.openupm.com",
+      "scopes": ["com.izayoi"]
+    }
+  ],
   "dependencies": {
-    "com.izayoi.unishaders": "https://github.com/izayoijiichan/UniShaders.git#v1.6.1",
-    "com.izayoi.univgo": "https://github.com/izayoijiichan/VGO.git#v2.5.24",
-    "com.izayoi.vgospringbone": "https://github.com/izayoijiichan/VgoSpringBone.git#v1.1.2",
+    "com.izayoi.unishaders": "1.6.1",
+    "com.izayoi.univgo": "2.5.25",
+    "com.izayoi.vgospringbone": "1.1.2",
     "com.unity.nuget.newtonsoft-json": "3.2.2",
   }
 }
@@ -248,6 +255,7 @@ If you want to use URP, append the line "com.unity.render-pipelines.universal".
 1. Open the project in Unity Editor.
 2. Check that no errors are displayed in the Unity Editor console.
 3. Check that the menu item `[Tools]` > `[UniVGO]` is displayed on the menu bar of Unity Editor.
+4. Select `[Tools]` > `[UniVGO]` > `[Version 2]` to view environment information.
 
 ### Causes of installation errors
 
@@ -277,7 +285,6 @@ When the package is installed in the project, the script is automatically compil
 |LilToonShader.Utility|lilToon shader utility|*|*|
 |MToon|MToon shader utility|*|*|
 |MToon.Editor|MToon shader utility|-|*|
-|NewtonVgo|for Newton.JSON vgo program|*|*|
 |NOVA|NOVA shader utility|*|*|
 |NOVA.Editor|NOVA shader utility|-|*|
 |ShaderProperty.Runtime|Shader property information|*|*|
@@ -290,6 +297,8 @@ When the package is installed in the project, the script is automatically compil
 |UniShader.Urp.Utility|URP shader utility|*|*|
 |UniVgo2|VGO2 main program|*|*|
 |UniVgo2.Editor|VGO2 import / export|-|*|
+|Vgo.Serialization.Newton|Newtonsoft.Json serializer|-|*|
+|Vgo.Serialization.SystemTextJson|Optional System.Text.Json serializer|-|-|
 |VgoSpringBone|VGO Spring Bone|*|*|
 |VRMShaders.GLTF.IO.Editor||-|-|
 |VRMShaders.GLTF.IO.Runtime||*|*|
@@ -306,43 +315,50 @@ The version combinations are as follows.
 
 |UniVRM|UniVGO|min Unity|
 |:---:|:---:|:---:|
-|0.100.0|2.5.24|2020.3|
-|0.101.0|2.5.24|2020.3|
-|0.102.0|2.5.24|2020.3|
-|0.103.2|2.5.24|2020.3|
-|0.104.2|2.5.24|2020.3|
-|0.105.0|2.5.24|2020.3|
-|0.106.0|2.5.24|2020.3|
-|0.107.2|2.5.24|2020.3|
-|0.108.0|2.5.24|2020.3|
-|0.109.0|2.5.24|2020.3|
-|0.110.0|2.5.24|2020.3|
-|0.111.0|2.5.24|2020.3|
-|0.112.0|2.5.24|2021.3|
-|0.113.0|2.5.24|2021.3|
-|0.114.0|2.5.24|2021.3|
-|0.115.0|2.5.24|2021.3|
-|0.116.0|2.5.24|2021.3|
-|0.117.0|2.5.24|2021.3|
-|0.118.0|2.5.24|2021.3|
-|0.119.0|2.5.24|2021.3|
-|0.120.0|2.5.24|2021.3|
-|0.121.0|2.5.24|2021.3|
-|0.122.0|2.5.24|2021.3|
-|0.123.0|2.5.24|2021.3|
-|0.124.2|2.5.24|2021.3|
-|0.125.0|2.5.24|2021.3|
+|0.100.0|2.5.25|2020.3|
+|0.101.0|2.5.25|2020.3|
+|0.102.0|2.5.25|2020.3|
+|0.103.2|2.5.25|2020.3|
+|0.104.2|2.5.25|2020.3|
+|0.105.0|2.5.25|2020.3|
+|0.106.0|2.5.25|2020.3|
+|0.107.2|2.5.25|2020.3|
+|0.108.0|2.5.25|2020.3|
+|0.109.0|2.5.25|2020.3|
+|0.110.0|2.5.25|2020.3|
+|0.111.0|2.5.25|2020.3|
+|0.112.0|2.5.25|2021.3|
+|0.113.0|2.5.25|2021.3|
+|0.114.0|2.5.25|2021.3|
+|0.115.0|2.5.25|2021.3|
+|0.116.0|2.5.25|2021.3|
+|0.117.0|2.5.25|2021.3|
+|0.118.0|2.5.25|2021.3|
+|0.119.0|2.5.25|2021.3|
+|0.120.0|2.5.25|2021.3|
+|0.121.0|2.5.25|2021.3|
+|0.122.0|2.5.25|2021.3|
+|0.123.0|2.5.25|2021.3|
+|0.124.2|2.5.25|2021.3|
+|0.125.0|2.5.25|2021.3|
 
 Write the following in `<Project> /Packages/package.json`.
 
 ```json
 {
+  "scopedRegistries": [
+    {
+      "name": "OpenUPM",
+      "url": "https://package.openupm.com",
+      "scopes": ["com.vrmc"]
+    }
+  ],
   "dependencies": {
     ...
-    "com.vrmc.gltf": "https://github.com/vrm-c/UniVRM.git?path=/Assets/UniGLTF#v0.124.2",
-    "com.vrmc.univrm": "https://github.com/vrm-c/UniVRM.git?path=/Assets/VRM#v0.124.2",
-    "com.vrmc.vrm": "https://github.com/vrm-c/UniVRM.git?path=/Assets/VRM10#v0.124.2",
-    "com.vrmc.vrmshaders": "https://github.com/vrm-c/UniVRM.git?path=/Assets/VRMShaders#v0.124.2",
+    "com.vrmc.gltf": "0.124.2",
+    "com.vrmc.univrm": "0.124.2",
+    "com.vrmc.vrm": "0.124.2",
+    "com.vrmc.vrmshaders": "0.124.2",
     ...
   }
 }
@@ -352,11 +368,18 @@ If you are using UniVRM 0.125 or higher, add the following instead of the above.
 
 ```json
 {
+  "scopedRegistries": [
+    {
+      "name": "OpenUPM",
+      "url": "https://package.openupm.com",
+      "scopes": ["com.vrmc"]
+    }
+  ],
   "dependencies": {
     ...
-    "com.vrmc.gltf": "https://github.com/vrm-c/UniVRM.git?path=/Assets/UniGLTF#v0.125.0",
-    "com.vrmc.univrm": "https://github.com/vrm-c/UniVRM.git?path=/Assets/VRM#v0.125.0",
-    "com.vrmc.vrm": "https://github.com/vrm-c/UniVRM.git?path=/Assets/VRM10#v0.125.0",
+    "com.vrmc.gltf": "0.125.0",
+    "com.vrmc.univrm": "0.125.0",
+    "com.vrmc.vrm": "0.125.0",
     ...
   }
 }
@@ -374,7 +397,8 @@ https://github.com/izayoijiichan/VGO/wiki/How-to-use-UniVRM-and-UniVGO-together
 |2022.3.0f1|BRP|UniVGO + UniVRM|[Link](https://github.com/izayoijiichan/univgo2.sample.unity.project/tree/unity2022.3.brp.univrm)|
 
 ___
-Last updated: 16 Dec, 2026  
+Last updated: 18 Dec, 2026
+
 Editor: Izayoi Jiichan
 
 *Copyright (C) 2020 Izayoi Jiichan. All Rights Reserved.*

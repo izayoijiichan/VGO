@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Porters
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System;
     using System.Collections.Generic;
     using System.Linq;
@@ -242,7 +242,7 @@ namespace UniVgo2.Porters
 
                     if (vgoStorage.GeometryCoordinate == VgoGeometryCoordinate.RightHanded)
                     {
-                        tangents = mesh.tangents.Select(x => x.ReverseZ()).ToArray();
+                        tangents = mesh.tangents.Select(x => x.ReverseTangent()).ToArray();
                     }
                     else
                     {
@@ -274,7 +274,7 @@ namespace UniVgo2.Porters
                 //}
                 if (mesh.colors32.Length > 0)
                 {
-                    int accessorIndex = vgoStorage.AddAccessorWithoutSparse(mesh.colors, VgoResourceAccessorDataType.Vector4UInt8, VgoResourceAccessorKind.MeshData);
+                    int accessorIndex = vgoStorage.AddAccessorWithoutSparse(mesh.colors32, VgoResourceAccessorDataType.Vector4UInt8, VgoResourceAccessorKind.MeshData);
 
                     attributes.Add(VertexKey.Color0, accessorIndex);
                 }

@@ -45,9 +45,9 @@ namespace UniVgo2
         /// <param name="unityVector"></param>
         /// <param name="geometryCoordinate"></param>
         /// <returns></returns>
-        public static System.Numerics.Vector3 ToNumericsVector3(this in UnityEngine.Vector3 unityVector, in NewtonVgo.VgoGeometryCoordinate geometryCoordinate)
+        public static System.Numerics.Vector3 ToNumericsVector3(this in UnityEngine.Vector3 unityVector, in global::Vgo.Core.VgoGeometryCoordinate geometryCoordinate)
         {
-            if (geometryCoordinate == NewtonVgo.VgoGeometryCoordinate.RightHanded)
+            if (geometryCoordinate == global::Vgo.Core.VgoGeometryCoordinate.RightHanded)
             {
                 return unityVector.ReverseZ().ToNumericsVector3();
             }
@@ -73,9 +73,9 @@ namespace UniVgo2
         /// <param name="unityVector"></param>
         /// <param name="geometryCoordinate"></param>
         /// <returns></returns>
-        public static System.Numerics.Vector4 ToNumericsVector4(this in UnityEngine.Vector4 unityVector, in NewtonVgo.VgoGeometryCoordinate geometryCoordinate)
+        public static System.Numerics.Vector4 ToNumericsVector4(this in UnityEngine.Vector4 unityVector, in global::Vgo.Core.VgoGeometryCoordinate geometryCoordinate)
         {
-            if (geometryCoordinate == NewtonVgo.VgoGeometryCoordinate.RightHanded)
+            if (geometryCoordinate == global::Vgo.Core.VgoGeometryCoordinate.RightHanded)
             {
                 return unityVector.ReverseZ().ToNumericsVector4();
             }
@@ -106,9 +106,9 @@ namespace UniVgo2
         /// <param name="unityQuaternion"></param>
         /// <param name="geometryCoordinate"></param>
         /// <returns></returns>
-        public static System.Numerics.Quaternion ToNumericsQuaternion(this in UnityEngine.Quaternion unityQuaternion, in NewtonVgo.VgoGeometryCoordinate geometryCoordinate)
+        public static System.Numerics.Quaternion ToNumericsQuaternion(this in UnityEngine.Quaternion unityQuaternion, in global::Vgo.Core.VgoGeometryCoordinate geometryCoordinate)
         {
-            if (geometryCoordinate == NewtonVgo.VgoGeometryCoordinate.RightHanded)
+            if (geometryCoordinate == global::Vgo.Core.VgoGeometryCoordinate.RightHanded)
             {
                 return unityQuaternion.ReverseZ().ToNumericsQuaternion();
             }
@@ -171,7 +171,7 @@ namespace UniVgo2
         /// <param name="defaultValue"></param>
         /// <param name="geometryCoordinate"></param>
         /// <returns></returns>
-        public static System.Numerics.Vector3? ToNullableNumericsVector3(this in UnityEngine.Vector3 unityVector, in UnityEngine.Vector3 defaultValue, in NewtonVgo.VgoGeometryCoordinate geometryCoordinate)
+        public static System.Numerics.Vector3? ToNullableNumericsVector3(this in UnityEngine.Vector3 unityVector, in UnityEngine.Vector3 defaultValue, in global::Vgo.Core.VgoGeometryCoordinate geometryCoordinate)
         {
             if (unityVector == defaultValue)
             {
@@ -190,7 +190,7 @@ namespace UniVgo2
         /// <param name="defaultValue"></param>
         /// <param name="geometryCoordinate"></param>
         /// <returns></returns>
-        public static System.Numerics.Quaternion? ToNullableNumericsQuaternion(this in UnityEngine.Quaternion unityQuaternion, in UnityEngine.Quaternion defaultValue, in NewtonVgo.VgoGeometryCoordinate geometryCoordinate)
+        public static System.Numerics.Quaternion? ToNullableNumericsQuaternion(this in UnityEngine.Quaternion unityQuaternion, in UnityEngine.Quaternion defaultValue, in global::Vgo.Core.VgoGeometryCoordinate geometryCoordinate)
         {
             if (unityQuaternion == defaultValue)
             {
@@ -239,9 +239,9 @@ namespace UniVgo2
         /// <param name="numericsVector"></param>
         /// <param name="geometryCoordinate"></param>
         /// <returns></returns>
-        public static UnityEngine.Vector3 ToUnityVector3(this in System.Numerics.Vector3 numericsVector, in NewtonVgo.VgoGeometryCoordinate geometryCoordinate)
+        public static UnityEngine.Vector3 ToUnityVector3(this in System.Numerics.Vector3 numericsVector, in global::Vgo.Core.VgoGeometryCoordinate geometryCoordinate)
         {
-            if (geometryCoordinate == NewtonVgo.VgoGeometryCoordinate.RightHanded)
+            if (geometryCoordinate == global::Vgo.Core.VgoGeometryCoordinate.RightHanded)
             {
                 return numericsVector.ToUnityVector3().ReverseZ();
             }
@@ -276,7 +276,7 @@ namespace UniVgo2
         /// <param name="defaultValue"></param>
         /// <param name="geometryCoordinate"></param>
         /// <returns></returns>
-        public static UnityEngine.Vector3 ToUnityVector3(this in System.Numerics.Vector3? numericsVector, in UnityEngine.Vector3 defaultValue, in NewtonVgo.VgoGeometryCoordinate geometryCoordinate)
+        public static UnityEngine.Vector3 ToUnityVector3(this in System.Numerics.Vector3? numericsVector, in UnityEngine.Vector3 defaultValue, in global::Vgo.Core.VgoGeometryCoordinate geometryCoordinate)
         {
             if (numericsVector.HasValue)
             {
@@ -309,9 +309,9 @@ namespace UniVgo2
         /// <param name="numericsVector"></param>
         /// <param name="geometryCoordinate"></param>
         /// <returns></returns>
-        public static UnityEngine.Vector4 ToUnityVector4(this in System.Numerics.Vector4 numericsVector, in NewtonVgo.VgoGeometryCoordinate geometryCoordinate)
+        public static UnityEngine.Vector4 ToUnityVector4(this in System.Numerics.Vector4 numericsVector, in global::Vgo.Core.VgoGeometryCoordinate geometryCoordinate)
         {
-            if (geometryCoordinate == NewtonVgo.VgoGeometryCoordinate.RightHanded)
+            if (geometryCoordinate == global::Vgo.Core.VgoGeometryCoordinate.RightHanded)
             {
                 return numericsVector.ToUnityVector4().ReverseZ();
             }
@@ -342,9 +342,9 @@ namespace UniVgo2
         /// <param name="numericsQuaternion"></param>
         /// <param name="geometryCoordinate"></param>
         /// <returns></returns>
-        public static UnityEngine.Quaternion ToUnityQuaternion(this in System.Numerics.Quaternion numericsQuaternion, in NewtonVgo.VgoGeometryCoordinate geometryCoordinate)
+        public static UnityEngine.Quaternion ToUnityQuaternion(this in System.Numerics.Quaternion numericsQuaternion, in global::Vgo.Core.VgoGeometryCoordinate geometryCoordinate)
         {
-            if (geometryCoordinate == NewtonVgo.VgoGeometryCoordinate.RightHanded)
+            if (geometryCoordinate == global::Vgo.Core.VgoGeometryCoordinate.RightHanded)
             {
                 return numericsQuaternion.ToUnityQuaternion().ReverseZ();
             }
@@ -361,7 +361,7 @@ namespace UniVgo2
         /// <param name="defaultValue"></param>
         /// <param name="geometryCoordinate"></param>
         /// <returns></returns>
-        public static UnityEngine.Quaternion ToUnityQuaternion(this in System.Numerics.Quaternion? numericsQuaternion, in UnityEngine.Quaternion defaultValue, in NewtonVgo.VgoGeometryCoordinate geometryCoordinate)
+        public static UnityEngine.Quaternion ToUnityQuaternion(this in System.Numerics.Quaternion? numericsQuaternion, in UnityEngine.Quaternion defaultValue, in global::Vgo.Core.VgoGeometryCoordinate geometryCoordinate)
         {
             if (numericsQuaternion.HasValue)
             {

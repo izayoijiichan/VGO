@@ -8,7 +8,6 @@
     "noEngineReferences": false,
     "overrideReferences": true,
     "references": [
-        "NewtonVgo",
         "LilToonShader.Utility",
         "NovaShader.Utility",
         "UniShader.Shared",
@@ -24,10 +23,12 @@
         "UniGLTF.UniUnlit",
         "VRM10.MToon10",
         "UniTask",
+        "Vgo.Core",
+        "Vgo.Serialization.Newton",
+        "Vgo.Serialization.SystemTextJson",
         "VgoSpringBone"
     ],
     "precompiledReferences": [
-        "Newtonsoft.Json.dll",
         "System.Buffers.dll",
         "System.Memory.dll",
         "System.Numerics.Vectors.dll",

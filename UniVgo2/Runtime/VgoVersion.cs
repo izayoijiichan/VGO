@@ -17,9 +17,9 @@ namespace UniVgo2
         public const int MINOR = 5;
 
         /// <summary>Patch</summary>
-        public const int PATCH = 24;
+        public const int PATCH = 25;
 
         /// <summary>Version</summary>
-        public const string VERSION = "2.5.24";
+        public const string VERSION = "2.5.25";
     }
 }

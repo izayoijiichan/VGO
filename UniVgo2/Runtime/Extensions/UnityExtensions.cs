@@ -123,6 +123,16 @@ namespace UniVgo2
         }
 
         /// <summary>
+        /// Convert a tangent to the opposite handedness coordinate system.
+        /// </summary>
+        /// <param name="v">The tangent.</param>
+        /// <returns>The converted tangent.</returns>
+        public static Vector4 ReverseTangent(this in Vector4 v)
+        {
+            return new Vector4(v.x, v.y, -v.z, -v.w);
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="q"></param>

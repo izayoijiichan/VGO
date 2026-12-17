@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Converters
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using UnityEngine;
 
     /// <summary>
@@ -32,9 +32,9 @@ namespace UniVgo2.Converters
 #endif
                 useGravity = rigidbody.useGravity,
                 isKinematic = rigidbody.isKinematic,
-                interpolation = (NewtonVgo.RigidbodyInterpolation)rigidbody.interpolation,
-                collisionDetectionMode = (NewtonVgo.CollisionDetectionMode)rigidbody.collisionDetectionMode,
-                constraints = (NewtonVgo.RigidbodyConstraints)rigidbody.constraints,
+                interpolation = (global::Vgo.Core.RigidbodyInterpolation)rigidbody.interpolation,
+                collisionDetectionMode = (global::Vgo.Core.CollisionDetectionMode)rigidbody.collisionDetectionMode,
+                constraints = (global::Vgo.Core.RigidbodyConstraints)rigidbody.constraints,
             };
         }
 

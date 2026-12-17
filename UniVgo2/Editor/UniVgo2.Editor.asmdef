@@ -10,9 +10,11 @@
     "noEngineReferences": false,
     "overrideReferences": false,
     "references": [
-        "NewtonVgo",
         "UniVgo2",
-        "UniTask"
+        "UniTask",
+        "Vgo.Core",
+        "Vgo.Serialization.Newton",
+        "Vgo.Serialization.SystemTextJson"
     ],
     "precompiledReferences": [],
     "optionalUnityReferences": [],
@@ -130,13 +132,28 @@
         },
         {
             "name": "com.vrmc.gltf",
+            "expression": "0.124.0",
+            "define": "VRMC_GLTF_0_124_OR_NEWER"
+        },
+        {
+            "name": "com.vrmc.gltf",
             "expression": "0.125.0",
             "define": "VRMC_GLTF_0_125_OR_NEWER"
         },
         {
             "name": "com.vrmc.univrm",
+            "expression": "0.124.0",
+            "define": "VRMC_UNIVRM0_0_124_OR_NEWER"
+        },
+        {
+            "name": "com.vrmc.univrm",
             "expression": "0.125.0",
             "define": "VRMC_UNIVRM0_0_125_OR_NEWER"
+        },
+        {
+            "name": "com.vrmc.vrm",
+            "expression": "0.124.0",
+            "define": "VRMC_UNIVRM1_0_124_OR_NEWER"
         },
         {
             "name": "com.vrmc.vrm",
@@ -162,6 +179,16 @@
             "name": "com.vrmc.vrmshaders",
             "expression": "0.104.0",
             "define": "VRMC_VRMSHADERS_0_104_OR_NEWER"
+        },
+        {
+            "name": "com.vrmc.vrmshaders",
+            "expression": "0.124.0",
+            "define": "VRMC_VRMSHADERS_0_124_OR_NEWER"
+        },
+        {
+            "name": "com.vrmc.vrmshaders",
+            "expression": "0.125.0",
+            "define": "VRMC_VRMSHADERS_0_125_OR_NEWER"
         },
         {
             "name": "jp.co.cyberagent.nova",
@@ -457,6 +484,51 @@
             "name": "org.nuget.system.runtime.compilerservices.unsafe",
             "expression": "[6.1,6.2)",
             "define": "ORG_NUGET_SYSTEM_RUNTIME_COMPILERSERVICES_UNSAFE_6_1_0_OR_NEWER"
+        },
+        {
+            "name": "org.nuget.system.text.json",
+            "expression": "4.6.0",
+            "define": "ORG_NUGET_SYSTEM_TEXT_JSON_4_6_0_OR_NEWER"
+        },
+        {
+            "name": "org.nuget.system.text.json",
+            "expression": "4.7.0",
+            "define": "ORG_NUGET_SYSTEM_TEXT_JSON_4_7_0_OR_NEWER"
+        },
+        {
+            "name": "org.nuget.system.text.json",
+            "expression": "5.0.0",
+            "define": "ORG_NUGET_SYSTEM_TEXT_JSON_5_0_0_OR_NEWER"
+        },
+        {
+            "name": "org.nuget.system.text.json",
+            "expression": "6.0.0",
+            "define": "ORG_NUGET_SYSTEM_TEXT_JSON_6_0_0_OR_NEWER"
+        },
+        {
+            "name": "org.nuget.system.text.json",
+            "expression": "7.0.0",
+            "define": "ORG_NUGET_SYSTEM_TEXT_JSON_7_0_0_OR_NEWER"
+        },
+        {
+            "name": "org.nuget.system.text.json",
+            "expression": "8.0.0",
+            "define": "ORG_NUGET_SYSTEM_TEXT_JSON_8_0_0_OR_NEWER"
+        },
+        {
+            "name": "org.nuget.system.text.json",
+            "expression": "9.0.0",
+            "define": "ORG_NUGET_SYSTEM_TEXT_JSON_9_0_0_OR_NEWER"
+        },
+        {
+            "name": "org.nuget.system.text.json",
+            "expression": "10.0.0",
+            "define": "ORG_NUGET_SYSTEM_TEXT_JSON_10_0_0_OR_NEWER"
+        },
+        {
+            "name": "org.nuget.system.text.json",
+            "expression": "11.0.0",
+            "define": "ORG_NUGET_SYSTEM_TEXT_JSON_11_0_0_OR_NEWER"
         }
     ]
 }

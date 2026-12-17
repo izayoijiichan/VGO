@@ -13,7 +13,7 @@ namespace UniVgo2.Porters
     //System.Threading.Tasks;
 #endif
 
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System;
     using System.Collections.Concurrent;
     using System.Collections.Generic;
@@ -412,7 +412,10 @@ namespace UniVgo2.Porters
 
             await Task.WhenAll(createMeshContextTasks);
 
-            return meshContextDictionary.Values.ToList();
+            return meshContextDictionary
+                .OrderBy(x => x.Key)
+                .Select(x => x.Value)
+                .ToList();
         }
 
         #endregion
@@ -586,7 +589,7 @@ namespace UniVgo2.Porters
 
                         for (int idx = 0; idx < tangents.Length; idx++)
                         {
-                            meshContext.Tangents[idx] = tangents[idx].ReverseZ();
+                            meshContext.Tangents[idx] = tangents[idx].ReverseTangent();
                         }
                     }
                     else

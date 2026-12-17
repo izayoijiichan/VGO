@@ -10,16 +10,16 @@ namespace UniVgo2
     /// </summary>
     public static class UnityColorExtensions
     {
-        #region UnityEngine -> NewtonVgo
+        #region UnityEngine -> Vgo.Core
 
         /// <summary>
-        /// Convert UnityEngine.Color to NewtonVgo.Color3.
+        /// Convert UnityEngine.Color to global::Vgo.Core.Color3.
         /// </summary>
         /// <param name="unityColor"></param>
         /// <returns></returns>
-        public static NewtonVgo.Color3 ToVgoColor3(this UnityEngine.Color unityColor)
+        public static global::Vgo.Core.Color3 ToVgoColor3(this UnityEngine.Color unityColor)
         {
-            return new NewtonVgo.Color3(
+            return new global::Vgo.Core.Color3(
                 unityColor.r,
                 unityColor.g,
                 unityColor.b
@@ -27,13 +27,13 @@ namespace UniVgo2
         }
 
         /// <summary>
-        /// Convert UnityEngine.Color to NewtonVgo.Color4.
+        /// Convert UnityEngine.Color to global::Vgo.Core.Color4.
         /// </summary>
         /// <param name="unityColor"></param>
         /// <returns></returns>
-        public static NewtonVgo.Color4 ToVgoColor4(this UnityEngine.Color unityColor)
+        public static global::Vgo.Core.Color4 ToVgoColor4(this UnityEngine.Color unityColor)
         {
-            return new NewtonVgo.Color4(
+            return new global::Vgo.Core.Color4(
                 unityColor.r,
                 unityColor.g,
                 unityColor.b,
@@ -43,15 +43,15 @@ namespace UniVgo2
 
         #endregion
 
-        #region NewtonVgo -> UnityEngine
+        #region Vgo.Core -> UnityEngine
 
         /// <summary>
-        /// Convert NewtonVgo.Color3 to UnityEngine.Color.
+        /// Convert global::Vgo.Core.Color3 to UnityEngine.Color.
         /// </summary>
         /// <param name="vgoColor"></param>
         /// <param name="alpha"></param>
         /// <returns></returns>
-        public static UnityEngine.Color ToUnityColor(this NewtonVgo.Color3 vgoColor, in float alpha = 1.0f)
+        public static UnityEngine.Color ToUnityColor(this global::Vgo.Core.Color3 vgoColor, in float alpha = 1.0f)
         {
             return new UnityEngine.Color(
                 vgoColor.R,
@@ -62,11 +62,11 @@ namespace UniVgo2
         }
 
         /// <summary>
-        /// Convert NewtonVgo.Color4 to UnityEngine.Color.
+        /// Convert global::Vgo.Core.Color4 to UnityEngine.Color.
         /// </summary>
         /// <param name="vgoColor"></param>
         /// <returns></returns>
-        public static UnityEngine.Color ToUnityColor(this NewtonVgo.Color4 vgoColor)
+        public static UnityEngine.Color ToUnityColor(this global::Vgo.Core.Color4 vgoColor)
         {
             return new UnityEngine.Color(
                 vgoColor.R,

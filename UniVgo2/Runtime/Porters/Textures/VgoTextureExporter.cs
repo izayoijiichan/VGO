@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Porters
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System;
     using System.Collections.Generic;
     using System.Linq;
@@ -235,10 +235,10 @@ namespace UniVgo2.Porters
                 mapType = textureMapType,
                 colorSpace = colorSpaceType,
                 mimeType = mimeType,
-                filterMode = (NewtonVgo.FilterMode)srcTexture.filterMode,
-                wrapMode = (NewtonVgo.TextureWrapMode)srcTexture.wrapMode,
-                wrapModeU = (NewtonVgo.TextureWrapMode)srcTexture.wrapModeU,
-                wrapModeV = (NewtonVgo.TextureWrapMode)srcTexture.wrapModeV,
+                filterMode = (global::Vgo.Core.FilterMode)srcTexture.filterMode,
+                wrapMode = (global::Vgo.Core.TextureWrapMode)srcTexture.wrapMode,
+                wrapModeU = (global::Vgo.Core.TextureWrapMode)srcTexture.wrapModeU,
+                wrapModeV = (global::Vgo.Core.TextureWrapMode)srcTexture.wrapModeV,
                 metallicRoughness = metallicRoughness,
             };
 

@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Converters
 {
-    using NewtonVgo.Schema.ParticleSystems;
+    using global::Vgo.Core.Schema.ParticleSystems;
     using static UnityEngine.ParticleSystem;
 
     /// <summary>
@@ -46,8 +46,8 @@ namespace UniVgo2.Converters
 
             var customData = new VGO_PS_CustomData()
             {
-                stream = (NewtonVgo.ParticleSystemCustomData)stream,
-                mode = (NewtonVgo.ParticleSystemCustomDataMode)mode,
+                stream = (global::Vgo.Core.ParticleSystemCustomData)stream,
+                mode = (global::Vgo.Core.ParticleSystemCustomDataMode)mode,
             };
 
             if (mode == UnityEngine.ParticleSystemCustomDataMode.Vector)

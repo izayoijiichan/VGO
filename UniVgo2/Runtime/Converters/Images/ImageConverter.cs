@@ -6,7 +6,7 @@
 #if UNIVGO_ENABLE_SIXLABORS_IMAGESHARP_2
 namespace UniVgo2.Converters
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using SixLabors.ImageSharp;
     using SixLabors.ImageSharp.Formats;
     using SixLabors.ImageSharp.Formats.Jpeg;
@@ -466,7 +466,7 @@ namespace UniVgo2.Converters
 #else
 namespace UniVgo2.Converters
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System;
     using System.IO;
     using System.Linq;

@@ -8,7 +8,7 @@ namespace UniVgo2.Porters
 #if UNIVGO_ENABLE_MTOON_0_0
     using MToon;
 #endif
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System.Collections.Generic;
     using UnityEngine;
 #if UNIVGO_ENABLE_MTOON_1_0

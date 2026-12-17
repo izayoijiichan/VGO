@@ -5,8 +5,8 @@
 #nullable enable
 namespace UniVgo2.Porters
 {
-    using NewtonVgo;
-    using NewtonVgo.Schema.ParticleSystems;
+    using global::Vgo.Core;
+    using global::Vgo.Core.Schema.ParticleSystems;
     using System;
     using System.Linq;
     using UnityEngine;
@@ -93,17 +93,17 @@ namespace UniVgo2.Porters
                 startColor = VgoParticleSystemMinMaxGradientConverter.CreateFrom(module.startColor),
                 gravityModifier = VgoParticleSystemMinMaxCurveConverter.CreateFrom(module.gravityModifier),
                 gravityModifierMultiplier = module.gravityModifierMultiplier,
-                simulationSpace = (NewtonVgo.ParticleSystemSimulationSpace)module.simulationSpace,
+                simulationSpace = (global::Vgo.Core.ParticleSystemSimulationSpace)module.simulationSpace,
                 simulationSpeed = module.simulationSpeed,
                 customSimulationSpace = VgoTransformConverter.CreateOrDefaultFrom(module.customSimulationSpace, geometryCoordinate),
                 useUnscaledTime = module.useUnscaledTime,
-                scalingMode = (NewtonVgo.ParticleSystemScalingMode)module.scalingMode,
+                scalingMode = (global::Vgo.Core.ParticleSystemScalingMode)module.scalingMode,
                 playOnAwake = module.playOnAwake,
-                emitterVelocityMode = (NewtonVgo.ParticleSystemEmitterVelocityMode)module.emitterVelocityMode,
+                emitterVelocityMode = (global::Vgo.Core.ParticleSystemEmitterVelocityMode)module.emitterVelocityMode,
                 maxParticles = module.maxParticles,
-                stopAction = (NewtonVgo.ParticleSystemStopAction)module.stopAction,
-                cullingMode = (NewtonVgo.ParticleSystemCullingMode)module.cullingMode,
-                ringBufferMode = (NewtonVgo.ParticleSystemRingBufferMode)module.ringBufferMode,
+                stopAction = (global::Vgo.Core.ParticleSystemStopAction)module.stopAction,
+                cullingMode = (global::Vgo.Core.ParticleSystemCullingMode)module.cullingMode,
+                ringBufferMode = (global::Vgo.Core.ParticleSystemRingBufferMode)module.ringBufferMode,
             };
 
             if (module.startSize3D)
@@ -193,24 +193,24 @@ namespace UniVgo2.Porters
             var vgoShapeModule = new VGO_PS_ShapeModule()
             {
                 enabled = module.enabled,
-                shapeType = (NewtonVgo.ParticleSystemShapeType)module.shapeType,
+                shapeType = (global::Vgo.Core.ParticleSystemShapeType)module.shapeType,
                 angle = module.angle,
                 radius = module.radius,
                 donutRadius = module.donutRadius,
-                radiusMode = (NewtonVgo.ParticleSystemShapeMultiModeValue)module.radiusMode,
+                radiusMode = (global::Vgo.Core.ParticleSystemShapeMultiModeValue)module.radiusMode,
                 radiusSpread = module.radiusSpread,
                 radiusSpeed = VgoParticleSystemMinMaxCurveConverter.CreateFrom(module.radiusSpeed),
                 radiusSpeedMultiplier = module.radiusSpeedMultiplier,
                 radiusThickness = module.radiusThickness,
                 boxThickness = module.boxThickness.ToNumericsVector3(),
                 arc = module.arc,
-                arcMode = (NewtonVgo.ParticleSystemShapeMultiModeValue)module.arcMode,
+                arcMode = (global::Vgo.Core.ParticleSystemShapeMultiModeValue)module.arcMode,
                 arcSpread = module.arcSpread,
                 arcSpeed = VgoParticleSystemMinMaxCurveConverter.CreateFrom(module.arcSpeed),
                 arcSpeedMultiplier = module.arcSpeedMultiplier,
                 length = module.length,
-                meshShapeType = (NewtonVgo.ParticleSystemMeshShapeType)module.meshShapeType,
-                meshSpawnMode = (NewtonVgo.ParticleSystemShapeMultiModeValue)module.meshSpawnMode,
+                meshShapeType = (global::Vgo.Core.ParticleSystemMeshShapeType)module.meshShapeType,
+                meshSpawnMode = (global::Vgo.Core.ParticleSystemShapeMultiModeValue)module.meshSpawnMode,
                 meshSpawnSpread = module.meshSpawnSpread,
                 meshSpawnSpeed = VgoParticleSystemMinMaxCurveConverter.CreateFrom(module.meshSpawnSpread),
                 meshSpawnSpeedMultiplier = module.meshSpawnSpeedMultiplier,
@@ -224,7 +224,7 @@ namespace UniVgo2.Porters
                 //spriteRenderer
                 normalOffset = module.normalOffset,
                 textureIndex = -1,
-                textureClipChannel = (NewtonVgo.ParticleSystemShapeTextureChannel)module.textureClipChannel,
+                textureClipChannel = (global::Vgo.Core.ParticleSystemShapeTextureChannel)module.textureClipChannel,
                 textureClipThreshold = module.textureClipThreshold,
                 textureColorAffectsParticles = module.textureColorAffectsParticles,
                 textureAlphaAffectsParticles = module.textureAlphaAffectsParticles,
@@ -263,7 +263,7 @@ namespace UniVgo2.Porters
                 xMultiplier = module.xMultiplier,
                 yMultiplier = module.yMultiplier,
                 zMultiplier = module.zMultiplier,
-                space = (NewtonVgo.ParticleSystemSimulationSpace)module.space,
+                space = (global::Vgo.Core.ParticleSystemSimulationSpace)module.space,
                 orbitalX = VgoParticleSystemMinMaxCurveConverter.CreateFrom(module.orbitalX),
                 orbitalY = VgoParticleSystemMinMaxCurveConverter.CreateFrom(module.orbitalY),
                 orbitalZ = VgoParticleSystemMinMaxCurveConverter.CreateFrom(module.orbitalZ),
@@ -294,7 +294,7 @@ namespace UniVgo2.Porters
             {
                 enabled = module.enabled,
                 separateAxes = module.separateAxes,
-                space = (NewtonVgo.ParticleSystemSimulationSpace)module.space,
+                space = (global::Vgo.Core.ParticleSystemSimulationSpace)module.space,
                 dampen = module.dampen,
                 drag = VgoParticleSystemMinMaxCurveConverter.CreateFrom(module.drag),
                 dragMultiplier = module.dragMultiplier,
@@ -330,7 +330,7 @@ namespace UniVgo2.Porters
             return new VGO_PS_InheritVelocityModule()
             {
                 enabled = module.enabled,
-                mode = (NewtonVgo.ParticleSystemInheritVelocityMode)module.mode,
+                mode = (global::Vgo.Core.ParticleSystemInheritVelocityMode)module.mode,
                 curve = VgoParticleSystemMinMaxCurveConverter.CreateFrom(module.curve),
                 curveMultiplier = module.curveMultiplier,
             };
@@ -352,7 +352,7 @@ namespace UniVgo2.Porters
                 xMultiplier = module.xMultiplier,
                 yMultiplier = module.yMultiplier,
                 zMultiplier = module.zMultiplier,
-                space = (NewtonVgo.ParticleSystemSimulationSpace)module.space,
+                space = (global::Vgo.Core.ParticleSystemSimulationSpace)module.space,
                 randomized = module.randomized,
             };
         }
@@ -534,7 +534,7 @@ namespace UniVgo2.Porters
                 enabled = module.enabled,
                 multiplierCurve = VgoParticleSystemMinMaxCurveConverter.CreateFrom(module.multiplierCurve),
                 multiplier = module.multiplier,
-                influenceFilter = (NewtonVgo.ParticleSystemGameObjectFilter)module.influenceFilter,
+                influenceFilter = (global::Vgo.Core.ParticleSystemGameObjectFilter)module.influenceFilter,
                 influenceMask = module.influenceMask.value,
             };
         }
@@ -557,7 +557,7 @@ namespace UniVgo2.Porters
                 octaveCount = module.octaveCount,
                 octaveMultiplier = module.octaveMultiplier,
                 octaveScale = module.octaveScale,
-                quality = (NewtonVgo.ParticleSystemNoiseQuality)module.quality,
+                quality = (global::Vgo.Core.ParticleSystemNoiseQuality)module.quality,
                 remapEnabled = module.remapEnabled,
                 positionAmount = VgoParticleSystemMinMaxCurveConverter.CreateFrom(module.positionAmount),
                 rotationAmount = VgoParticleSystemMinMaxCurveConverter.CreateFrom(module.rotationAmount),
@@ -683,13 +683,13 @@ namespace UniVgo2.Porters
             return new VGO_PS_TextureSheetAnimationModule()
             {
                 enabled = module.enabled,
-                mode = (NewtonVgo.ParticleSystemAnimationMode)module.mode,
+                mode = (global::Vgo.Core.ParticleSystemAnimationMode)module.mode,
                 numTilesX = module.numTilesX,
                 numTilesY = module.numTilesY,
-                animation = (NewtonVgo.ParticleSystemAnimationType)module.animation,
-                rowMode = (NewtonVgo.ParticleSystemAnimationRowMode)module.rowMode,
+                animation = (global::Vgo.Core.ParticleSystemAnimationType)module.animation,
+                rowMode = (global::Vgo.Core.ParticleSystemAnimationRowMode)module.rowMode,
                 rowIndex = module.rowIndex,
-                timeMode = (NewtonVgo.ParticleSystemAnimationTimeMode)module.timeMode,
+                timeMode = (global::Vgo.Core.ParticleSystemAnimationTimeMode)module.timeMode,
                 frameOverTime = VgoParticleSystemMinMaxCurveConverter.CreateFrom(module.frameOverTime),
                 frameOverTimeMultiplier = module.frameOverTimeMultiplier,
                 speedRange = module.speedRange.ToNumericsVector2(),
@@ -711,7 +711,7 @@ namespace UniVgo2.Porters
             return new VGO_PS_TrailModule()
             {
                 enabled = module.enabled,
-                mode = (NewtonVgo.ParticleSystemTrailMode)module.mode,
+                mode = (global::Vgo.Core.ParticleSystemTrailMode)module.mode,
                 ratio = module.ratio,
                 lifetime = VgoParticleSystemMinMaxCurveConverter.CreateFrom(module.lifetime),
                 lifetimeMultiplier = module.lifetimeMultiplier,
@@ -721,7 +721,7 @@ namespace UniVgo2.Porters
                 ribbonCount = module.ribbonCount,
                 splitSubEmitterRibbons = module.splitSubEmitterRibbons,
                 attachRibbonsToTransform = module.attachRibbonsToTransform,
-                textureMode = (NewtonVgo.ParticleSystemTrailTextureMode)module.textureMode,
+                textureMode = (global::Vgo.Core.ParticleSystemTrailTextureMode)module.textureMode,
                 sizeAffectsWidth = module.sizeAffectsWidth,
                 sizeAffectsLifetime = module.sizeAffectsLifetime,
                 inheritParticleColor = module.inheritParticleColor,
@@ -756,27 +756,27 @@ namespace UniVgo2.Porters
             return new VGO_PS_Renderer()
             {
                 enabled = particleSystemRenderer.enabled,
-                renderMode = (NewtonVgo.ParticleSystemRenderMode)particleSystemRenderer.renderMode,
+                renderMode = (global::Vgo.Core.ParticleSystemRenderMode)particleSystemRenderer.renderMode,
                 cameraVelocityScale = particleSystemRenderer.cameraVelocityScale,
                 velocityScale = particleSystemRenderer.velocityScale,
                 lengthScale = particleSystemRenderer.lengthScale,
                 normalDirection = particleSystemRenderer.normalDirection,
                 sharedMaterial = GetMaterialIndex(particleSystemRenderer.sharedMaterial, vgoLayout),
                 trailMaterialIndex = GetMaterialIndex(particleSystemRenderer.trailMaterial, vgoLayout),
-                sortMode = (NewtonVgo.ParticleSystemSortMode)particleSystemRenderer.sortMode,
+                sortMode = (global::Vgo.Core.ParticleSystemSortMode)particleSystemRenderer.sortMode,
                 sortingFudge = particleSystemRenderer.sortingFudge,
                 minParticleSize = particleSystemRenderer.minParticleSize,
                 maxParticleSize = particleSystemRenderer.maxParticleSize,
-                alignment = (NewtonVgo.ParticleSystemRenderSpace)particleSystemRenderer.alignment,
+                alignment = (global::Vgo.Core.ParticleSystemRenderSpace)particleSystemRenderer.alignment,
                 flip = particleSystemRenderer.flip.ToNumericsVector3(),
                 allowRoll = particleSystemRenderer.allowRoll,
                 pivot = particleSystemRenderer.pivot.ToNumericsVector3(),
-                maskInteraction = (NewtonVgo.SpriteMaskInteraction)particleSystemRenderer.maskInteraction,
+                maskInteraction = (global::Vgo.Core.SpriteMaskInteraction)particleSystemRenderer.maskInteraction,
                 enableGPUInstancing = particleSystemRenderer.enableGPUInstancing,
                 shadowCastingMode = (ShadowCastingMode)particleSystemRenderer.shadowCastingMode,
                 receiveShadows = particleSystemRenderer.receiveShadows,
                 shadowBias = particleSystemRenderer.shadowBias,
-                motionVectorGenerationMode = (NewtonVgo.MotionVectorGenerationMode)particleSystemRenderer.motionVectorGenerationMode,
+                motionVectorGenerationMode = (global::Vgo.Core.MotionVectorGenerationMode)particleSystemRenderer.motionVectorGenerationMode,
                 forceRenderingOff = particleSystemRenderer.forceRenderingOff,
                 rendererPriority = particleSystemRenderer.rendererPriority,
                 renderingLayerMask = particleSystemRenderer.renderingLayerMask,

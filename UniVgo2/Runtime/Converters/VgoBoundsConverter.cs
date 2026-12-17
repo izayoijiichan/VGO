@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Converters
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
 
     /// <summary>
     /// VGO Bounds Converter
@@ -18,14 +18,14 @@ namespace UniVgo2.Converters
         /// <param name="bounds"></param>
         /// <param name="geometryCoordinate"></param>
         /// <returns></returns>
-        public static NewtonVgo.Bounds? CreateFrom(in UnityEngine.Bounds bounds, in VgoGeometryCoordinate geometryCoordinate)
+        public static global::Vgo.Core.Bounds? CreateFrom(in UnityEngine.Bounds bounds, in VgoGeometryCoordinate geometryCoordinate)
         {
             if (bounds == default)
             {
                 return null;
             }
 
-            return new NewtonVgo.Bounds(
+            return new global::Vgo.Core.Bounds(
                 bounds.center.ToNumericsVector3(geometryCoordinate),
                 bounds.size.ToNumericsVector3()
             );
@@ -36,7 +36,7 @@ namespace UniVgo2.Converters
         /// </summary>
         /// <param name="vgoBounds"></param>
         /// <param name="geometryCoordinate"></param>
-        public static UnityEngine.Bounds CreateBounds(in NewtonVgo.Bounds? vgoBounds, in VgoGeometryCoordinate geometryCoordinate)
+        public static UnityEngine.Bounds CreateBounds(in global::Vgo.Core.Bounds? vgoBounds, in VgoGeometryCoordinate geometryCoordinate)
         {
             if (vgoBounds == null)
             {

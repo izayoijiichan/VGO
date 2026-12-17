@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Converters
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using UnityEngine;
 
     /// <summary>
@@ -24,7 +24,7 @@ namespace UniVgo2.Converters
             {
                 colorKeys = null,
                 alphaKeys = null,
-                mode = (NewtonVgo.GradientMode)gradient.mode,
+                mode = (global::Vgo.Core.GradientMode)gradient.mode,
             };
 
             if (gradient.colorKeys != null)

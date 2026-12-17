@@ -5,8 +5,9 @@
 #nullable enable
 namespace UniVgo2.Editor
 {
-    using NewtonVgo;
-    using NewtonVgo.Security.Cryptography;
+    using global::Vgo.Core;
+    using global::Vgo.Core.Security.Cryptography;
+    using global::Vgo.Core.Serialization;
     using System;
     using System.IO;
     using System.Linq;
@@ -26,6 +27,14 @@ namespace UniVgo2.Editor
 
         /// <summary>The type of sphere collider.</summary>
         private static readonly Type _SphereColliderType = typeof(SphereCollider);
+
+        /// <summary>Provides the JSON serializer selected by the compilation configuration.</summary>
+        private static readonly IVgoJsonSerializer _VgoJsonSerializer =
+#if USE_VGO_SYSTEM_TEXT_JSON_SERIALIZER
+            new global::Vgo.Serialization.SystemTextJson.VgoSystemTextJsonSerializer();
+#else
+            new global::Vgo.Serialization.Newton.VgoNewtonJsonSerializer();
+#endif
 
         /// <summary>
         /// Export VGO.
@@ -66,7 +75,7 @@ namespace UniVgo2.Editor
 
                 stopwatch.Start();
 
-                var exporter = new VgoExporter();
+                var exporter = new VgoExporter(_VgoJsonSerializer);
 
                 IVgoStorage vgoStorage = exporter.CreateVgoStorage(gameObject, geometryCoordinate, uvCoordinate, textureType);
 

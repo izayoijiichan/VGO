@@ -1,0 +1,15 @@
+{
+	"name": "Vgo.Core",
+	"rootNamespace": "Vgo.Core",
+	"includePlatforms": [],
+	"excludePlatforms": [],
+	"allowUnsafeCode": false,
+	"autoReferenced": true,
+	"noEngineReferences": true,
+	"overrideReferences": false,
+	"references": [],
+	"precompiledReferences": [],
+	"optionalUnityReferences": [],
+	"defineConstraints": [],
+	"versionDefines": []
+}

@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Converters
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using UnityEngine;
 
     /// <summary>
@@ -29,8 +29,8 @@ namespace UniVgo2.Converters
                 dynamicFriction = physicMaterial.dynamicFriction,
                 staticFriction = physicMaterial.staticFriction,
                 bounciness = physicMaterial.bounciness,
-                frictionCombine = (NewtonVgo.PhysicMaterialCombine)physicMaterial.frictionCombine,
-                bounceCombine = (NewtonVgo.PhysicMaterialCombine)physicMaterial.bounceCombine,
+                frictionCombine = (global::Vgo.Core.PhysicMaterialCombine)physicMaterial.frictionCombine,
+                bounceCombine = (global::Vgo.Core.PhysicMaterialCombine)physicMaterial.bounceCombine,
             };
         }
 

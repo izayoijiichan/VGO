@@ -5,8 +5,8 @@
 #nullable enable
 namespace UniVgo2.Porters
 {
-    using NewtonVgo;
-    using NewtonVgo.Schema.ParticleSystems;
+    using global::Vgo.Core;
+    using global::Vgo.Core.Schema.ParticleSystems;
     using System;
     using System.Collections.Generic;
     using System.Linq;
@@ -252,7 +252,7 @@ namespace UniVgo2.Porters
             module.cullingMode = (UnityEngine.ParticleSystemCullingMode)vgoModule.cullingMode;
             module.ringBufferMode = (UnityEngine.ParticleSystemRingBufferMode)vgoModule.ringBufferMode;
 
-            if (vgoModule.ringBufferMode == NewtonVgo.ParticleSystemRingBufferMode.LoopUntilReplaced)
+            if (vgoModule.ringBufferMode == global::Vgo.Core.ParticleSystemRingBufferMode.LoopUntilReplaced)
             {
                 module.ringBufferLoopRange = vgoModule.ringBufferLoopRange.GetValueOrDefault(System.Numerics.Vector2.Zero).ToUnityVector2();
             }
@@ -809,16 +809,16 @@ namespace UniVgo2.Porters
 
             module.timeMode = (UnityEngine.ParticleSystemAnimationTimeMode)vgoModule.timeMode;
 
-            if (vgoModule.timeMode == NewtonVgo.ParticleSystemAnimationTimeMode.Lifetime)
+            if (vgoModule.timeMode == global::Vgo.Core.ParticleSystemAnimationTimeMode.Lifetime)
             {
                 module.frameOverTime = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.frameOverTime);
                 module.frameOverTimeMultiplier = vgoModule.frameOverTimeMultiplier;
             }
-            else if (vgoModule.timeMode == NewtonVgo.ParticleSystemAnimationTimeMode.Speed)
+            else if (vgoModule.timeMode == global::Vgo.Core.ParticleSystemAnimationTimeMode.Speed)
             {
                 module.speedRange = vgoModule.speedRange.GetValueOrDefault().ToUnityVector2();
             }
-            else if (vgoModule.timeMode == NewtonVgo.ParticleSystemAnimationTimeMode.FPS)
+            else if (vgoModule.timeMode == global::Vgo.Core.ParticleSystemAnimationTimeMode.FPS)
             {
                 module.fps = vgoModule.fps;
             }
@@ -947,11 +947,11 @@ namespace UniVgo2.Porters
 
                 UnityEngine.ParticleSystemCustomData stream;
 
-                if (vgoCustomData.stream == NewtonVgo.ParticleSystemCustomData.Custom1)
+                if (vgoCustomData.stream == global::Vgo.Core.ParticleSystemCustomData.Custom1)
                 {
                     stream = UnityEngine.ParticleSystemCustomData.Custom1;
                 }
-                else if (vgoCustomData.stream == NewtonVgo.ParticleSystemCustomData.Custom2)
+                else if (vgoCustomData.stream == global::Vgo.Core.ParticleSystemCustomData.Custom2)
                 {
                     stream = UnityEngine.ParticleSystemCustomData.Custom2;
                 }
@@ -962,14 +962,14 @@ namespace UniVgo2.Porters
 
                 module.SetMode(stream, (UnityEngine.ParticleSystemCustomDataMode)vgoCustomData.mode);
 
-                if (vgoCustomData.mode == NewtonVgo.ParticleSystemCustomDataMode.Disabled)
+                if (vgoCustomData.mode == global::Vgo.Core.ParticleSystemCustomDataMode.Disabled)
                 {
                     module.SetVectorComponentCount(stream, 0);
 
                     continue;
                 }
 
-                if (vgoCustomData.mode == NewtonVgo.ParticleSystemCustomDataMode.Vector)
+                if (vgoCustomData.mode == global::Vgo.Core.ParticleSystemCustomDataMode.Vector)
                 {
                     if (vgoCustomData.vector == null || vgoCustomData.vector.Length == 0)
                     {
@@ -995,7 +995,7 @@ namespace UniVgo2.Porters
                     module.SetVectorComponentCount(stream, 0);
                 }
 
-                if (vgoCustomData.mode == NewtonVgo.ParticleSystemCustomDataMode.Color)
+                if (vgoCustomData.mode == global::Vgo.Core.ParticleSystemCustomDataMode.Color)
                 {
                     MinMaxGradient colorGradient = VgoParticleSystemMinMaxGradientConverter.CreateMinMaxGradient(vgoCustomData.color);
 

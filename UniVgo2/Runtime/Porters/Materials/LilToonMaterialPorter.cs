@@ -9,7 +9,7 @@ namespace UniVgo2.Porters
     using LilToonShader;
     using LilToonShader.Extensions;
 #endif
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System;
     using System.Collections.Generic;
     using UnityEngine;

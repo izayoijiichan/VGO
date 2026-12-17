@@ -6,7 +6,7 @@
 #if UNIVGO_ENABLE_MTOON_1_0
 namespace UniVgo2
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System.Collections.Generic;
     using UnityEngine;
 #if VRMC_UNIVRM1_0_125_OR_NEWER

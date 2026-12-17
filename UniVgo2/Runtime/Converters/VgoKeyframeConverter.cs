@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Converters
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using UnityEngine;
 
     /// <summary>
@@ -28,7 +28,7 @@ namespace UniVgo2.Converters
                 outTangent = keyframe.outTangent,
                 inWeight = keyframe.inWeight,
                 outWeight = keyframe.outWeight,
-                weightedMode = (NewtonVgo.WeightedMode)keyframe.weightedMode,
+                weightedMode = (global::Vgo.Core.WeightedMode)keyframe.weightedMode,
             };
         }
 
@@ -46,7 +46,7 @@ namespace UniVgo2.Converters
 
             switch (vgoKeyframe.weightedMode)
             {
-                case NewtonVgo.WeightedMode.None:
+                case global::Vgo.Core.WeightedMode.None:
                     return new Keyframe(
                         time: vgoKeyframe.time,
                         value: vgoKeyframe.value,
@@ -54,9 +54,9 @@ namespace UniVgo2.Converters
                         outTangent: vgoKeyframe.outTangent
                     );
 
-                case NewtonVgo.WeightedMode.In:
-                case NewtonVgo.WeightedMode.Out:
-                case NewtonVgo.WeightedMode.Both:
+                case global::Vgo.Core.WeightedMode.In:
+                case global::Vgo.Core.WeightedMode.Out:
+                case global::Vgo.Core.WeightedMode.Both:
                     return new Keyframe(
                         time: vgoKeyframe.time,
                         value: vgoKeyframe.value,

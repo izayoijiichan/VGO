@@ -13,7 +13,7 @@ namespace UniVgo2.Porters
     //
 #endif
 
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System;
     using System.Collections.Concurrent;
     using System.Collections.Generic;

@@ -13,7 +13,7 @@ namespace UniVgo2
     using System.Threading.Tasks;
 #endif
 
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System;
     using System.Collections.Generic;
     using System.Linq;
@@ -712,7 +712,7 @@ namespace UniVgo2
 
                 if (vgoRightComponent != null)
                 {
-                    vgoRightComponent.Right = new NewtonVgo.VgoRight(vgoNode.right);
+                    vgoRightComponent.Right = new global::Vgo.Core.VgoRight(vgoNode.right);
                 }
             }
         }
@@ -1318,7 +1318,7 @@ namespace UniVgo2
             {
                 VgoRight vgoRightComponent = vgoModelAsset.Root.AddComponent<VgoRight>();
 
-                vgoRightComponent.Right = new NewtonVgo.VgoRight(vgoAssetInfo.right);
+                vgoRightComponent.Right = new global::Vgo.Core.VgoRight(vgoAssetInfo.right);
             }
 
             if (vgoAssetInfo.generator != null)

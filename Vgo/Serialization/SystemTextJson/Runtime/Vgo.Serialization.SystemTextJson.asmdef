@@ -1,0 +1,33 @@
+{
+    "name": "Vgo.Serialization.SystemTextJson",
+    "rootNamespace": "Vgo.Serialization.SystemTextJson",
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "autoReferenced": true,
+    "noEngineReferences": true,
+    "overrideReferences": true,
+    "references": [
+        "Vgo.Core"
+    ],
+    "precompiledReferences": [
+        "System.Buffers.dll",
+        "System.IO.Pipelines.dll",
+        "System.ComponentModel.Annotations.dll",
+        "System.Memory.dll",
+        "System.Numerics.Vectors.dll",
+        "System.Text.Encodings.Web.dll",
+        "System.Text.Json.dll"
+    ],
+    "optionalUnityReferences": [],
+    "defineConstraints": [
+        "SYSTEM_TEXT_JSON_ENABLED"
+    ],
+    "versionDefines": [
+        {
+            "name": "org.nuget.system.text.json",
+            "expression": "4.6.0",
+            "define": "SYSTEM_TEXT_JSON_ENABLED"
+        }
+    ]
+}

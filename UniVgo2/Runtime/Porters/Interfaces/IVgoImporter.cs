@@ -13,7 +13,7 @@ namespace UniVgo2.Porters
     using System.Threading.Tasks;
 #endif
 
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System.IO;
     using System.Threading;
     using UnityEngine;

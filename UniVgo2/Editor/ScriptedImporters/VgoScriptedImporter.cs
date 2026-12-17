@@ -6,7 +6,7 @@
 #if !VGO_2_DISABLE_SCRIPTED_IMPORTER
 namespace UniVgo2.Editor
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System;
     using System.Collections.Generic;
     using System.IO;
@@ -53,7 +53,17 @@ namespace UniVgo2.Editor
         protected readonly string TextureDirectoryName = "Textures";
 
         /// <summary>The vgo importer.</summary>
-        protected readonly VgoImporter _VgoImporter = new VgoImporter();
+        protected readonly VgoImporter _VgoImporter = new VgoImporter(
+            new VgoImporterOption()
+            {
+                VgoJsonSerializer =
+#if USE_VGO_SYSTEM_TEXT_JSON_SERIALIZER
+                new global::Vgo.Serialization.SystemTextJson.VgoSystemTextJsonSerializer()
+#else
+                new global::Vgo.Serialization.Newton.VgoNewtonJsonSerializer()
+#endif
+            }
+        );
 
         /// <summary>Whether to force extraction of textures as png.</summary>
         protected readonly bool _ExtractTexturePngForce
@@ -66,7 +76,7 @@ namespace UniVgo2.Editor
         /// <summary>The image converter.</summary>
         protected IImageConverter? _ImageConverter;
 
-        #endregion
+#endregion
 
         #region Properties
 

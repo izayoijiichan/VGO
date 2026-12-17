@@ -1,0 +1,5 @@
+<linker>
+    <assembly fullname="Vgo.Serialization.Newton">
+        <type fullname="Vgo.Serialization.Newton.VgoNewtonJsonSerializer" preserve="all" />
+    </assembly>
+</linker>

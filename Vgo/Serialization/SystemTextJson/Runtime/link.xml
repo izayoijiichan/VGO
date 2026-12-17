@@ -1,0 +1,4 @@
+<linker>
+    <assembly fullname="Vgo.Serialization.SystemTextJson" preserve="all" />
+    <assembly fullname="Vgo.Core" preserve="all" />
+</linker>

@@ -1,0 +1,24 @@
+{
+    "name": "Vgo.Serialization.Newton",
+    "rootNamespace": "Vgo.Serialization.Newton",
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "autoReferenced": true,
+    "noEngineReferences": true,
+    "overrideReferences": true,
+    "references": [
+        "Vgo.Core"
+    ],
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll",
+        "System.Buffers.dll",
+        "System.ComponentModel.Annotations.dll",
+        "System.Memory.dll",
+        "System.Numerics.Vectors.dll",
+        "System.Threading.Tasks.Extensions.dll"
+    ],
+    "optionalUnityReferences": [],
+    "defineConstraints": [],
+    "versionDefines": []
+}

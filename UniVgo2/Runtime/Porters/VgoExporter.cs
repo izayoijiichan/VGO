@@ -5,8 +5,9 @@
 #nullable enable
 namespace UniVgo2
 {
-    using NewtonVgo;
-    using NewtonVgo.Buffers;
+    using global::Vgo.Core;
+    using global::Vgo.Core.Buffers;
+    using global::Vgo.Core.Serialization;
     using System;
     using System.Collections.Generic;
     using System.Linq;
@@ -24,6 +25,12 @@ namespace UniVgo2
         /// <summary>The vgo exporter option.</summary>
         protected readonly VgoExporterOption _Option;
 
+        /// <summary>The JSON serializer.</summary>
+        protected readonly IVgoJsonSerializer _JsonSerializer;
+
+        /// <summary>The BSON serializer, if configured.</summary>
+        protected readonly IVgoBsonSerializer? _BsonSerializer;
+
         /// <summary>The material exporter.</summary>
         protected readonly IVgoMaterialExporter _MaterialExporter;
 
@@ -40,18 +47,20 @@ namespace UniVgo2
 
         #region Constructors
 
-        /// <summary>
-        /// Create a new instance of VgoExporter.
-        /// </summary>
-        public VgoExporter() : this(new VgoExporterOption()) { }
+        /// <summary>Create an exporter with the specified serializers.</summary>
+        /// <param name="jsonSerializer">The JSON serializer.</param>
+        /// <param name="bsonSerializer">The optional BSON serializer.</param>
+        public VgoExporter(IVgoJsonSerializer jsonSerializer, IVgoBsonSerializer? bsonSerializer = null) : this(new VgoExporterOption(), jsonSerializer, bsonSerializer) { }
 
-        /// <summary>
-        /// Create a new instance of VgoExporter with option.
-        /// </summary>
+        /// <summary>Create an exporter with the specified serializers.</summary>
         /// <param name="option">The vgo exporter option.</param>
-        public VgoExporter(in VgoExporterOption option)
+        /// <param name="jsonSerializer">The JSON serializer.</param>
+        /// <param name="bsonSerializer">The optional BSON serializer.</param>
+        public VgoExporter(in VgoExporterOption option, IVgoJsonSerializer jsonSerializer, IVgoBsonSerializer? bsonSerializer = null)
         {
             _Option = option;
+            _JsonSerializer = jsonSerializer ?? throw new ArgumentNullException(nameof(jsonSerializer));
+            _BsonSerializer = bsonSerializer ?? jsonSerializer as IVgoBsonSerializer;
 
             _TextureExporter = new VgoTextureExporter();
 
@@ -90,7 +99,7 @@ namespace UniVgo2
 
             IByteBuffer resource = new ArraySegmentByteBuffer(initialResourceCapacity);
 
-            IVgoStorage vgoStorage = new VgoStorage(resource, geometryCoordinate, uvCoordinate);
+            IVgoStorage vgoStorage = new VgoStorage(resource, geometryCoordinate, uvCoordinate, _JsonSerializer, _BsonSerializer);
 
             GameObject copy = UnityEngine.Object.Instantiate(root);
 
@@ -162,18 +171,18 @@ namespace UniVgo2
         /// <param name="modelAsset">A model asset.</param>
         protected virtual void SetVgoAssetInfo(IVgoStorage vgoStorage, in ExportModelAsset modelAsset)
         {
-            vgoStorage.AssetInfo = new VgoAssetInfo
+            vgoStorage.SetAssetInfo(new VgoAssetInfo
             {
                 generator = new VgoGeneratorInfo
                 {
                     name = Vgo.Generator,
                     version = VgoVersion.VERSION,
                 },
-            };
+            });
 
             if (modelAsset.Root.TryGetComponentEx(out VgoRight vgoRight))
             {
-                if (vgoRight.Right != null)
+                if (vgoStorage.AssetInfo != null && vgoRight.Right != null)
                 {
                     vgoStorage.AssetInfo.right = vgoRight.Right;
                 }

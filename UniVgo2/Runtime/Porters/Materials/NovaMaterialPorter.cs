@@ -10,7 +10,7 @@ namespace UniVgo2.Porters
     using Izayoi.NovaShader.Extensions;
     using NovaShader = Izayoi.NovaShader;
 #endif
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System.Collections.Generic;
     using UnityEngine;
 

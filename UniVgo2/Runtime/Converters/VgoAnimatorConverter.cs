@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Converters
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using UnityEngine;
 
     /// <summary>
@@ -26,8 +26,8 @@ namespace UniVgo2.Converters
                 enabled = animator.enabled,
                 //avatar = VgoAvatarConverter.CreateVgoAvatar(animator, nodeName, nodes),
                 applyRootMotion = animator.applyRootMotion,
-                updateMode = (NewtonVgo.AnimatorUpdateMode)animator.updateMode,
-                cullingMode = (NewtonVgo.AnimatorCullingMode)animator.cullingMode,
+                updateMode = (global::Vgo.Core.AnimatorUpdateMode)animator.updateMode,
+                cullingMode = (global::Vgo.Core.AnimatorCullingMode)animator.cullingMode,
             };
 
             return vgoAnimator;

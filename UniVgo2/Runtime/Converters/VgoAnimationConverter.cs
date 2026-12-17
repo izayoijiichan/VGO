@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Converters
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System.Collections.Generic;
     using UnityEngine;
 
@@ -31,8 +31,8 @@ namespace UniVgo2.Converters
                 localBounds = VgoBoundsConverter.CreateFrom(animation.localBounds, geometryCoordinate),
                 playAutomatically = animation.playAutomatically,
                 animatePhysics = animation.animatePhysics,
-                cullingType = (NewtonVgo.AnimationCullingType)animation.cullingType,
-                wrapMode = (NewtonVgo.WrapMode)animation.wrapMode,
+                cullingType = (global::Vgo.Core.AnimationCullingType)animation.cullingType,
+                wrapMode = (global::Vgo.Core.WrapMode)animation.wrapMode,
             };
 
             return vgoAnimation;

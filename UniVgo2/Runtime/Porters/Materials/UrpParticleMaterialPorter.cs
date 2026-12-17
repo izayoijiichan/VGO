@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Porters
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System.Collections.Generic;
     using UniUrpParticleShader;
     using UnityEngine;

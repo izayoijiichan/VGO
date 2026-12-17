@@ -13,7 +13,8 @@ namespace UniVgo2
     using System.Threading.Tasks;
 #endif
 
-    using NewtonVgo;
+    using global::Vgo.Core;
+    using global::Vgo.Core.Serialization;
     using System;
     using System.IO;
     using System.Threading;
@@ -29,6 +30,12 @@ namespace UniVgo2
 
         /// <summary>The vgo importer option.</summary>
         protected readonly VgoImporterOption _Option;
+
+        /// <summary>The JSON serializer.</summary>
+        protected readonly IVgoJsonSerializer _JsonSerializer;
+
+        /// <summary>The BSON serializer, if configured.</summary>
+        protected readonly IVgoBsonSerializer? _BsonSerializer;
 
         /// <summary>The material importer.</summary>
         protected readonly IVgoMaterialImporter _MaterialImporter;
@@ -59,6 +66,14 @@ namespace UniVgo2
         {
             _Option = option;
 
+            _JsonSerializer = option.VgoJsonSerializer ??
+#if USE_VGO_SYSTEM_TEXT_JSON_SERIALIZER
+                new global::Vgo.Serialization.SystemTextJson.VgoSystemTextJsonSerializer();
+#else
+                new global::Vgo.Serialization.Newton.VgoNewtonJsonSerializer();
+#endif
+            _BsonSerializer = option.VgoBsonSerializer ?? _JsonSerializer as IVgoBsonSerializer;
+
             _MaterialImporter = new VgoMaterialPorter()
             {
                 MaterialPorterStore = new VgoMaterialPorterStore(),
@@ -84,7 +99,7 @@ namespace UniVgo2
         /// <returns>A vgo model asset.</returns>
         public virtual VgoModelAsset Load(in string vgoFilePath, in string? vgkFilePath = null)
         {
-            var vgoStorage = new VgoStorage();
+            var vgoStorage = new VgoStorage(_JsonSerializer, _BsonSerializer);
 
             vgoStorage.ParseVgo(vgoFilePath, vgkFilePath);
 
@@ -99,7 +114,7 @@ namespace UniVgo2
         /// <returns>A vgo model asset.</returns>
         public virtual VgoModelAsset Load(in byte[] vgoBytes, in byte[]? vgkBytes = null)
         {
-            var vgoStorage = new VgoStorage();
+            var vgoStorage = new VgoStorage(_JsonSerializer, _BsonSerializer);
 
             vgoStorage.ParseVgo(vgoBytes, vgkBytes);
 
@@ -114,7 +129,7 @@ namespace UniVgo2
         /// <returns>A vgo model asset.</returns>
         public virtual VgoModelAsset Load(in Stream vgoStream, in Stream? vgkStream = null)
         {
-            var vgoStorage = new VgoStorage();
+            var vgoStorage = new VgoStorage(_JsonSerializer, _BsonSerializer);
 
             vgoStorage.ParseVgo(vgoStream, vgkStream);
 
@@ -152,7 +167,7 @@ namespace UniVgo2
         public virtual async Task<VgoModelAsset> LoadAsync(string vgoFilePath, CancellationToken cancellationToken)
 #endif
         {
-            var vgoStorage = new VgoStorage();
+            var vgoStorage = new VgoStorage(_JsonSerializer, _BsonSerializer);
 
 #if UNITY_2023_1_OR_NEWER && UNIVGO_USE_UNITY_AWAITABLE
             await Awaitable.BackgroundThreadAsync();
@@ -184,7 +199,7 @@ namespace UniVgo2
         public virtual async Task<VgoModelAsset> LoadAsync(string vgoFilePath, string vgkFilePath, CancellationToken cancellationToken)
 #endif
         {
-            var vgoStorage = new VgoStorage();
+            var vgoStorage = new VgoStorage(_JsonSerializer, _BsonSerializer);
 
 #if UNITY_2023_1_OR_NEWER && UNIVGO_USE_UNITY_AWAITABLE
             await Awaitable.BackgroundThreadAsync();
@@ -215,7 +230,7 @@ namespace UniVgo2
         public virtual async Task<VgoModelAsset> LoadAsync(byte[] vgoBytes, CancellationToken cancellationToken)
 #endif
         {
-            var vgoStorage = new VgoStorage();
+            var vgoStorage = new VgoStorage(_JsonSerializer, _BsonSerializer);
 
 #if UNITY_2023_1_OR_NEWER && UNIVGO_USE_UNITY_AWAITABLE
             await Awaitable.BackgroundThreadAsync();
@@ -247,7 +262,7 @@ namespace UniVgo2
         public virtual async Task<VgoModelAsset> LoadAsync(byte[] vgoBytes, byte[] vgkBytes, CancellationToken cancellationToken)
 #endif
         {
-            var vgoStorage = new VgoStorage();
+            var vgoStorage = new VgoStorage(_JsonSerializer, _BsonSerializer);
 
 #if UNITY_2023_1_OR_NEWER && UNIVGO_USE_UNITY_AWAITABLE
             await Awaitable.BackgroundThreadAsync();
@@ -278,7 +293,7 @@ namespace UniVgo2
         public virtual async Task<VgoModelAsset> LoadAsync(Stream vgoStream, CancellationToken cancellationToken)
 #endif
         {
-            var vgoStorage = new VgoStorage();
+            var vgoStorage = new VgoStorage(_JsonSerializer, _BsonSerializer);
 
 #if UNITY_2023_1_OR_NEWER && UNIVGO_USE_UNITY_AWAITABLE
             await Awaitable.BackgroundThreadAsync();
@@ -310,7 +325,7 @@ namespace UniVgo2
         public virtual async Task<VgoModelAsset> LoadAsync(Stream vgoStream, Stream vgkStream, CancellationToken cancellationToken)
 #endif
         {
-            var vgoStorage = new VgoStorage();
+            var vgoStorage = new VgoStorage(_JsonSerializer, _BsonSerializer);
 
 #if UNITY_2023_1_OR_NEWER && UNIVGO_USE_UNITY_AWAITABLE
             await Awaitable.BackgroundThreadAsync();
@@ -358,7 +373,7 @@ namespace UniVgo2
         /// <remarks>for ScriptedImporter</remarks>
         public virtual VgoModelAsset Extract(in string vgoFilePath, in string? vgkFilePath = null)
         {
-            var vgoStorage = new VgoStorage();
+            var vgoStorage = new VgoStorage(_JsonSerializer, _BsonSerializer);
 
             vgoStorage.ParseVgo(vgoFilePath, vgkFilePath);
 
@@ -381,7 +396,7 @@ namespace UniVgo2
         public virtual async Task<VgoModelAsset> ExtractAsync(string vgoFilePath, string? vgkFilePath, CancellationToken cancellationToken)
 #endif
         {
-            var vgoStorage = new VgoStorage();
+            var vgoStorage = new VgoStorage(_JsonSerializer, _BsonSerializer);
 
 #if UNITY_2023_1_OR_NEWER && UNIVGO_USE_UNITY_AWAITABLE
             await Awaitable.BackgroundThreadAsync();

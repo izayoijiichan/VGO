@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Converters
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using UnityEngine;
 
     /// <summary>
@@ -26,7 +26,7 @@ namespace UniVgo2.Converters
                 color = light.color.linear.ToVgoColor4(),
                 intensity = light.intensity,
                 bounceIntensity = light.bounceIntensity,
-                renderMode = (NewtonVgo.LightRenderMode)light.renderMode,
+                renderMode = (global::Vgo.Core.LightRenderMode)light.renderMode,
                 cullingMask = light.cullingMask,
             };
 
@@ -35,42 +35,42 @@ namespace UniVgo2.Converters
             switch (light.type)
             {
                 case UnityEngine.LightType.Spot:
-                    vgoLight.type = NewtonVgo.LightType.Spot;
-                    vgoLight.shape = NewtonVgo.LightShape.Cone;
+                    vgoLight.type = global::Vgo.Core.LightType.Spot;
+                    vgoLight.shape = global::Vgo.Core.LightShape.Cone;
                     break;
                 case UnityEngine.LightType.Directional:
-                    vgoLight.type = NewtonVgo.LightType.Directional;
+                    vgoLight.type = global::Vgo.Core.LightType.Directional;
                     break;
                 case UnityEngine.LightType.Point:
-                    vgoLight.type = NewtonVgo.LightType.Point;
+                    vgoLight.type = global::Vgo.Core.LightType.Point;
                     break;
                 case UnityEngine.LightType.Rectangle:
-                    vgoLight.type = NewtonVgo.LightType.Rectangle;
+                    vgoLight.type = global::Vgo.Core.LightType.Rectangle;
                     break;
                 case UnityEngine.LightType.Disc:
-                    vgoLight.type = NewtonVgo.LightType.Disc;
+                    vgoLight.type = global::Vgo.Core.LightType.Disc;
                     break;
                 case UnityEngine.LightType.Pyramid:
-                    vgoLight.type = NewtonVgo.LightType.Spot;
-                    vgoLight.shape = NewtonVgo.LightShape.Pyramid;
+                    vgoLight.type = global::Vgo.Core.LightType.Spot;
+                    vgoLight.shape = global::Vgo.Core.LightShape.Pyramid;
                     break;
                 case UnityEngine.LightType.Box:
-                    vgoLight.type = NewtonVgo.LightType.Spot;
-                    vgoLight.shape = NewtonVgo.LightShape.Box;
+                    vgoLight.type = global::Vgo.Core.LightType.Spot;
+                    vgoLight.shape = global::Vgo.Core.LightShape.Box;
                     break;
                 case UnityEngine.LightType.Tube:
-                    vgoLight.type = NewtonVgo.LightType.Spot;
-                    //vgoLight.shape = NewtonVgo.LightShape.Tube;
+                    vgoLight.type = global::Vgo.Core.LightType.Spot;
+                    //vgoLight.shape = global::Vgo.Core.LightShape.Tube;
                     break;
                 default:
                     break;
             }
 #else
-            vgoLight.type = (NewtonVgo.LightType)light.type;
+            vgoLight.type = (global::Vgo.Core.LightType)light.type;
 
             if (light.type == UnityEngine.LightType.Spot)
             {
-                vgoLight.shape = (NewtonVgo.LightShape)light.shape;
+                vgoLight.shape = (global::Vgo.Core.LightShape)light.shape;
             }
 #endif
 
@@ -105,24 +105,24 @@ namespace UniVgo2.Converters
 
             // Lightmap Bake Type
 #if UNITY_EDITOR
-            vgoLight.lightmapBakeType = (NewtonVgo.LightmapBakeType)light.lightmapBakeType;
+            vgoLight.lightmapBakeType = (global::Vgo.Core.LightmapBakeType)light.lightmapBakeType;
 #else
             switch (light.type)
             {
                 case UnityEngine.LightType.Spot:
                 case UnityEngine.LightType.Directional:
                 case UnityEngine.LightType.Point:
-                    vgoLight.lightmapBakeType = NewtonVgo.LightmapBakeType.Realtime;
+                    vgoLight.lightmapBakeType = global::Vgo.Core.LightmapBakeType.Realtime;
                     break;
                 case UnityEngine.LightType.Rectangle:
                 case UnityEngine.LightType.Disc:
-                    vgoLight.lightmapBakeType = NewtonVgo.LightmapBakeType.Baked;
+                    vgoLight.lightmapBakeType = global::Vgo.Core.LightmapBakeType.Baked;
                     break;
 #if UNITY_2023_2_OR_NEWER
                 case UnityEngine.LightType.Pyramid:
                 case UnityEngine.LightType.Box:
                 case UnityEngine.LightType.Tube:
-                    vgoLight.lightmapBakeType = NewtonVgo.LightmapBakeType.Realtime;
+                    vgoLight.lightmapBakeType = global::Vgo.Core.LightmapBakeType.Realtime;
                     break;
 #endif
                 default:
@@ -130,7 +130,7 @@ namespace UniVgo2.Converters
             }
 #endif
 
-            vgoLight.shadows = (NewtonVgo.LightShadows)light.shadows;
+            vgoLight.shadows = (global::Vgo.Core.LightShadows)light.shadows;
 
 #if UNITY_EDITOR
             // Baked Shadows
@@ -224,11 +224,11 @@ namespace UniVgo2.Converters
 
             switch (vgoLight.type)
             {
-                case NewtonVgo.LightType.Spot:
-                case NewtonVgo.LightType.Directional:
-                case NewtonVgo.LightType.Point:
-                case NewtonVgo.LightType.Rectangle:
-                case NewtonVgo.LightType.Disc:
+                case global::Vgo.Core.LightType.Spot:
+                case global::Vgo.Core.LightType.Directional:
+                case global::Vgo.Core.LightType.Point:
+                case global::Vgo.Core.LightType.Rectangle:
+                case global::Vgo.Core.LightType.Disc:
                     break;
                 default:
                     return;
@@ -243,17 +243,17 @@ namespace UniVgo2.Converters
 
             switch (vgoLight.type)
             {
-                case NewtonVgo.LightType.Spot:
+                case global::Vgo.Core.LightType.Spot:
 #if UNITY_2023_2_OR_NEWER
                     switch (vgoLight.shape)
                     {
-                        case NewtonVgo.LightShape.Cone:
+                        case global::Vgo.Core.LightShape.Cone:
                             light.type = UnityEngine.LightType.Spot;
                             break;
-                        case NewtonVgo.LightShape.Pyramid:
+                        case global::Vgo.Core.LightShape.Pyramid:
                             light.type = UnityEngine.LightType.Pyramid;
                             break;
-                        case NewtonVgo.LightShape.Box:
+                        case global::Vgo.Core.LightShape.Box:
                             light.type = UnityEngine.LightType.Box;
                             break;
                         default:
@@ -266,11 +266,11 @@ namespace UniVgo2.Converters
                     light.range = vgoLight.range;
                     light.spotAngle = vgoLight.spotAngle;
                     break;
-                case NewtonVgo.LightType.Point:
+                case global::Vgo.Core.LightType.Point:
                     light.type = UnityEngine.LightType.Point;
                     light.range = vgoLight.range;
                     break;
-                case NewtonVgo.LightType.Rectangle:
+                case global::Vgo.Core.LightType.Rectangle:
                     light.type = UnityEngine.LightType.Rectangle;
 #if UNITY_2023_2_OR_NEWER && !UNITY_EDITOR  // Unity 2023.2 or higher && Runtime
                     //
@@ -278,7 +278,7 @@ namespace UniVgo2.Converters
                     light.areaSize = vgoLight.areaSize.GetValueOrDefault(System.Numerics.Vector2.Zero).ToUnityVector2();
 #endif
                     break;
-                case NewtonVgo.LightType.Disc:
+                case global::Vgo.Core.LightType.Disc:
                     light.type = UnityEngine.LightType.Disc;
 #if UNITY_2023_2_OR_NEWER && !UNITY_EDITOR  // Unity 2023.2 or higher && Runtime
                     //
@@ -298,22 +298,22 @@ namespace UniVgo2.Converters
 
 #if UNITY_EDITOR
             // Baked Shadows
-            if ((vgoLight.lightmapBakeType == NewtonVgo.LightmapBakeType.Baked) ||
-                (vgoLight.lightmapBakeType == NewtonVgo.LightmapBakeType.Mixed))
+            if ((vgoLight.lightmapBakeType == global::Vgo.Core.LightmapBakeType.Baked) ||
+                (vgoLight.lightmapBakeType == global::Vgo.Core.LightmapBakeType.Mixed))
             {
-                if (vgoLight.shadows == NewtonVgo.LightShadows.Soft)
+                if (vgoLight.shadows == global::Vgo.Core.LightShadows.Soft)
                 {
                     switch (vgoLight.type)
                     {
-                        case NewtonVgo.LightType.Spot:
-                        case NewtonVgo.LightType.Point:
+                        case global::Vgo.Core.LightType.Spot:
+                        case global::Vgo.Core.LightType.Point:
 #if UNITY_6000_4_OR_NEWER
                             light.shapeRadius = vgoLight.shadowRadius;
 #else
                             light.shadowRadius = vgoLight.shadowRadius;
 #endif
                             break;
-                        case NewtonVgo.LightType.Directional:
+                        case global::Vgo.Core.LightType.Directional:
                             light.shadowAngle = vgoLight.shadowAngle;
                             break;
                         default:
@@ -323,11 +323,11 @@ namespace UniVgo2.Converters
             }
 #endif
             // Realtime Shadows
-            if ((vgoLight.lightmapBakeType == NewtonVgo.LightmapBakeType.Realtime) ||
-                (vgoLight.lightmapBakeType == NewtonVgo.LightmapBakeType.Mixed))
+            if ((vgoLight.lightmapBakeType == global::Vgo.Core.LightmapBakeType.Realtime) ||
+                (vgoLight.lightmapBakeType == global::Vgo.Core.LightmapBakeType.Mixed))
             {
-                if ((vgoLight.type == NewtonVgo.LightType.Directional) ||
-                    (vgoLight.type == NewtonVgo.LightType.Point))
+                if ((vgoLight.type == global::Vgo.Core.LightType.Directional) ||
+                    (vgoLight.type == global::Vgo.Core.LightType.Point))
                 {
                     light.shadowStrength = vgoLight.shadowStrength;
                     light.shadowResolution = (UnityEngine.Rendering.LightShadowResolution)vgoLight.shadowResolution;

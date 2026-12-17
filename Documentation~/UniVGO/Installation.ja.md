@@ -38,7 +38,7 @@ ___
 |com.unity.nuget.newtonsoft-json|Unity Technologies|Nuget|13.0.2|3.2.2|2025年10月27日|
 |com.izayoi.unishaders|IzayoiJiichan|GitHub||1.6.1|2023年8月1日|
 |com.izayoi.vgospringbone|IzayoiJiichan|GitHub||1.1.2|2022年8月24日|
-|com.izayoi.univgo|IzayoiJiichan|GitHub|VGO 2.5|2.5.24|2026年12月16日|
+|com.izayoi.univgo|IzayoiJiichan|GitHub|VGO 2.5|2.5.25|2026年12月18日|
 
 #### 追加パッケージ
 
@@ -110,10 +110,17 @@ UniVGOを使用するために、以下の設定を追加してください。
 
 ```json
 {
+  "scopedRegistries": [
+    {
+      "name": "OpenUPM",
+      "url": "https://package.openupm.com",
+      "scopes": ["com.izayoi"]
+    }
+  ],
   "dependencies": {
-    "com.izayoi.unishaders": "https://github.com/izayoijiichan/UniShaders.git#v1.6.1",
-    "com.izayoi.univgo": "https://github.com/izayoijiichan/VGO.git#v2.5.24",
-    "com.izayoi.vgospringbone": "https://github.com/izayoijiichan/VgoSpringBone.git#v1.1.2",
+    "com.izayoi.unishaders": "1.6.1",
+    "com.izayoi.univgo": "2.5.25",
+    "com.izayoi.vgospringbone": "1.1.2",
     "com.unity.nuget.newtonsoft-json": "3.2.2",
   }
 }
@@ -248,6 +255,7 @@ URPを使用する場合、"com.unity.render-pipelines.universal" の行を追�
 1. プロジェクトを Unity Editor で開きます。
 2. Unity Editor のコンソールにエラーが表示されないないことを確認します。
 3. Unity Editor のメニューバーに `[Tools]` > `[UniVGO]` の項目が表示されていることを確認します。
+4. `[Tools]` > `[UniVGO]` > `[Version 2]` を選択すると、環境情報を確認できます。
 
 ### エラーが発生した場合
 
@@ -278,7 +286,6 @@ ___
 |LilToonShader.Utility|lilToon シェーダー ユーティリティー|*|*|
 |MToon|MToon シェーダー ユーティリティー|*|*|
 |MToon.Editor|MToon シェーダー ユーティリティー|-|-|
-|NewtonVgo|Newton.JSON向け VGOプログラム|*|*|
 |NOVA|NOVA シェーダー ユーティリティー|*|*|
 |NOVA.Editor|NOVA シェーダー ユーティリティー|-|-|
 |ShaderProperty.Runtime|シェーダーのプロパティー情報|*|*|
@@ -291,6 +298,8 @@ ___
 |UniShader.Urp.Utility|URP シェーダー ユーティリティー|*|*|
 |UniVgo2|VGO2 メインプログラム|*|*|
 |UniVgo2.Editor|VGO2 のエディター上での入出力操作|-|*|
+|Vgo.Serialization.Newton|Newtonsoft.Json シリアライザー|-|*|
+|Vgo.Serialization.SystemTextJson|任意の System.Text.Json シリアライザー|-|-|
 |VgoSpringBone|VGO Spring Bone|*|*|
 |VRMShaders.GLTF.IO.Editor||-|-|
 |VRMShaders.GLTF.IO.Runtime||*|*|
@@ -307,43 +316,50 @@ ___
 
 |UniVRM|UniVGO|min Unity|
 |:---:|:---:|:---:|
-|0.100.0|2.5.24|2020.3|
-|0.101.0|2.5.24|2020.3|
-|0.102.0|2.5.24|2020.3|
-|0.103.2|2.5.24|2020.3|
-|0.104.2|2.5.24|2020.3|
-|0.105.0|2.5.24|2020.3|
-|0.106.0|2.5.24|2020.3|
-|0.107.2|2.5.24|2020.3|
-|0.108.0|2.5.24|2020.3|
-|0.109.0|2.5.24|2020.3|
-|0.110.0|2.5.24|2020.3|
-|0.111.0|2.5.24|2020.3|
-|0.112.0|2.5.24|2021.3|
-|0.113.0|2.5.24|2021.3|
-|0.114.0|2.5.24|2021.3|
-|0.115.0|2.5.24|2021.3|
-|0.116.0|2.5.24|2021.3|
-|0.117.0|2.5.24|2021.3|
-|0.118.0|2.5.24|2021.3|
-|0.119.0|2.5.24|2021.3|
-|0.120.0|2.5.24|2021.3|
-|0.121.0|2.5.24|2021.3|
-|0.122.0|2.5.24|2021.3|
-|0.123.0|2.5.24|2021.3|
-|0.124.2|2.5.24|2021.3|
-|0.125.0|2.5.24|2021.3|
+|0.100.0|2.5.25|2020.3|
+|0.101.0|2.5.25|2020.3|
+|0.102.0|2.5.25|2020.3|
+|0.103.2|2.5.25|2020.3|
+|0.104.2|2.5.25|2020.3|
+|0.105.0|2.5.25|2020.3|
+|0.106.0|2.5.25|2020.3|
+|0.107.2|2.5.25|2020.3|
+|0.108.0|2.5.25|2020.3|
+|0.109.0|2.5.25|2020.3|
+|0.110.0|2.5.25|2020.3|
+|0.111.0|2.5.25|2020.3|
+|0.112.0|2.5.25|2021.3|
+|0.113.0|2.5.25|2021.3|
+|0.114.0|2.5.25|2021.3|
+|0.115.0|2.5.25|2021.3|
+|0.116.0|2.5.25|2021.3|
+|0.117.0|2.5.25|2021.3|
+|0.118.0|2.5.25|2021.3|
+|0.119.0|2.5.25|2021.3|
+|0.120.0|2.5.25|2021.3|
+|0.121.0|2.5.25|2021.3|
+|0.122.0|2.5.25|2021.3|
+|0.123.0|2.5.25|2021.3|
+|0.124.2|2.5.25|2021.3|
+|0.125.0|2.5.25|2021.3|
 
-`<Project>/Packages/package.json` に以下の記述を行います。  
+`<Project>/Packages/package.json` に以下の記述を行います。
 
 ```json
 {
+  "scopedRegistries": [
+    {
+      "name": "OpenUPM",
+      "url": "https://package.openupm.com",
+      "scopes": ["com.vrmc"]
+    }
+  ],
   "dependencies": {
     ...
-    "com.vrmc.gltf": "https://github.com/vrm-c/UniVRM.git?path=/Assets/UniGLTF#v0.124.2",
-    "com.vrmc.univrm": "https://github.com/vrm-c/UniVRM.git?path=/Assets/VRM#v0.124.2",
-    "com.vrmc.vrm": "https://github.com/vrm-c/UniVRM.git?path=/Assets/VRM10#v0.124.2",
-    "com.vrmc.vrmshaders": "https://github.com/vrm-c/UniVRM.git?path=/Assets/VRMShaders#v0.124.2",
+    "com.vrmc.gltf": "0.124.2",
+    "com.vrmc.univrm": "0.124.2",
+    "com.vrmc.vrm": "0.124.2",
+    "com.vrmc.vrmshaders": "0.124.2",
     ...
   }
 }
@@ -353,11 +369,18 @@ UniVRM 0.125 以上の場合は上記の代わりに以下を追加してくだ�
 
 ```json
 {
+  "scopedRegistries": [
+    {
+      "name": "OpenUPM",
+      "url": "https://package.openupm.com",
+      "scopes": ["com.vrmc"]
+    }
+  ],
   "dependencies": {
     ...
-    "com.vrmc.gltf": "https://github.com/vrm-c/UniVRM.git?path=/Assets/UniGLTF#v0.125.0",
-    "com.vrmc.univrm": "https://github.com/vrm-c/UniVRM.git?path=/Assets/VRM#v0.125.0",
-    "com.vrmc.vrm": "https://github.com/vrm-c/UniVRM.git?path=/Assets/VRM10#v0.125.0",
+    "com.vrmc.gltf": "0.125.0",
+    "com.vrmc.univrm": "0.125.0",
+    "com.vrmc.vrm": "0.125.0",
     ...
   }
 }
@@ -375,7 +398,8 @@ https://github.com/izayoijiichan/VGO/wiki/How-to-use-UniVRM-and-UniVGO-together
 |2022.3.0f1|BRP|UniVGO + UniVRM|[Link](https://github.com/izayoijiichan/univgo2.sample.unity.project/tree/unity2022.3.brp.univrm)|
 
 ___
-最終更新日：2026年12月16日  
+最終更新日：2026年12月18日
+
 編集者：十六夜おじいちゃん
 
 *Copyright (C) 2020 Izayoi Jiichan. All Rights Reserved.*

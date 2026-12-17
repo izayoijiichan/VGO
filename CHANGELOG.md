@@ -1,5 +1,19 @@
 # Change Log
 
+## [2.5.25] - 2026-12-18
+
+- Changes
+  - Moved VGO model and storage APIs from the `NewtonVgo` namespace to `Vgo.Core`.
+- Fixes
+  - Prevented stream reads from hanging when the stream reaches end-of-file before the requested byte count is read.
+  - Fixed strided buffer appends and pinned array-segment offsets.
+  - Reset resource-accessor encryption flags for each export and applied the configured AES mode and padding when decrypting.
+  - Fixed export-setting validation to return its collected error messages.
+  - Corrected exported vertex-color data to match its declared byte format.
+  - Applied texture conversion output when copying Texture2DArray and Texture3D assets.
+  - Preserved mesh index order after parallel mesh-context loading.
+  - Corrected tangent handedness when converting mesh coordinates between left- and right-handed systems.
+
 ## [2.5.24] - 2026-12-16
 
 - Features

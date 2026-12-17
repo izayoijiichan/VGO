@@ -5,8 +5,8 @@
 #nullable enable
 namespace UniVgo2.Porters
 {
-    using NewtonVgo;
-    using NewtonVgo.Schema.ParticleSystems;
+    using global::Vgo.Core;
+    using global::Vgo.Core.Schema.ParticleSystems;
     using System.Collections.Generic;
     using UnityEngine;
 

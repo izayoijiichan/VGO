@@ -7,7 +7,7 @@
 namespace UniVgo2
 {
     using MToon;
-    using NewtonVgo;
+    using global::Vgo.Core;
     using System.Collections.Generic;
     using UnityEngine;
 

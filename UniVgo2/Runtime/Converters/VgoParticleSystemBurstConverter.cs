@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Converters
 {
-    using NewtonVgo.Schema.ParticleSystems;
+    using global::Vgo.Core.Schema.ParticleSystems;
     using static UnityEngine.ParticleSystem;
 
     /// <summary>

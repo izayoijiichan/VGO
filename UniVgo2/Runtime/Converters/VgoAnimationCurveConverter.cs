@@ -5,7 +5,7 @@
 #nullable enable
 namespace UniVgo2.Converters
 {
-    using NewtonVgo;
+    using global::Vgo.Core;
     using UnityEngine;
 
     /// <summary>
@@ -23,8 +23,8 @@ namespace UniVgo2.Converters
             var vgoAnimationCurve = new VgoAnimationCurve()
             {
                 keys = null,
-                preWrapMode = (NewtonVgo.WrapMode)animationCurve.preWrapMode,
-                postWrapMode = (NewtonVgo.WrapMode)animationCurve.postWrapMode,
+                preWrapMode = (global::Vgo.Core.WrapMode)animationCurve.preWrapMode,
+                postWrapMode = (global::Vgo.Core.WrapMode)animationCurve.postWrapMode,
             };
 
             if (animationCurve.keys != null)

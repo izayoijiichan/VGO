@@ -9,7 +9,7 @@ namespace UniVgo2
 #if UNIVGO_ENABLE_MTOON_0_0
     using MToon;
 #endif
-    using NewtonVgo;
+    using global::Vgo.Core;
     using UnityEngine;
 #if UNIVGO_ENABLE_MTOON_1_0
 #if VRMC_UNIVRM1_0_125_OR_NEWER

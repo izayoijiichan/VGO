@@ -15,6 +15,6 @@ namespace UniVgo2
     public class VgoRight : MonoBehaviour
     {
         /// <summary></summary>
-        public NewtonVgo.VgoRight? Right = null;
+        public global::Vgo.Core.VgoRight? Right = null;
     }
 }
