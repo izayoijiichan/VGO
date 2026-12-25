@@ -56,20 +56,11 @@ namespace UniVgo2.Converters
                 ThrowHelper.ThrowFileNotFoundException("UniGLTF/NormalMapEncoder.shader");
             }
 
-            var converter = new Material(Encoder);
+            using var resources = new TextureTemporaryResources();
 
-            Texture copyTexture = CopyTexture(source, colorSpaceType, converter);
+            Material converter = resources.Track(new Material(Encoder));
 
-            if (Application.isEditor)
-            {
-                UnityEngine.Object.DestroyImmediate(converter);
-            }
-            else
-            {
-                UnityEngine.Object.Destroy(converter);
-            }
-
-            return copyTexture;
+            return CopyTexture(source, colorSpaceType, converter);
         }
 
         /// <summary>
@@ -92,20 +83,11 @@ namespace UniVgo2.Converters
                 exporter = Decoder;
             }
 
-            var converter = new Material(exporter);
+            using var resources = new TextureTemporaryResources();
 
-            Texture copyTexture = CopyTexture(source, colorSpaceType, converter);
+            Material converter = resources.Track(new Material(exporter));
 
-            if (Application.isEditor)
-            {
-                UnityEngine.Object.DestroyImmediate(converter);
-            }
-            else
-            {
-                UnityEngine.Object.Destroy(converter);
-            }
-
-            return copyTexture;
+            return CopyTexture(source, colorSpaceType, converter);
         }
 
         #endregion

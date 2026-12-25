@@ -748,21 +748,16 @@ namespace UniVgo2.Porters
 
             for (int subMeshIndex = 0; subMeshIndex < vgoSubMeshes.Count; subMeshIndex++)
             {
-                if (vgoSubMeshes[subMeshIndex] == -1)
-                {
-                    subMeshes.Add(Enumerable.Range(0, positionsLength).ToArray());
-                }
-                else
-                {
-                    int[] indices = GetSubMeshIndices(vgoStorage, vgoSubMeshes[subMeshIndex]);
+                int[] indices = vgoSubMeshes[subMeshIndex] == -1
+                    ? Enumerable.Range(0, positionsLength).ToArray()
+                    : GetSubMeshIndices(vgoStorage, vgoSubMeshes[subMeshIndex]);
 
-                    if (vgoStorage.GeometryCoordinate == VgoGeometryCoordinate.RightHanded)
-                    {
-                        indices = indices.FlipTriangle();
-                    }
-
-                    subMeshes.Add(indices);
+                if (vgoStorage.GeometryCoordinate == VgoGeometryCoordinate.RightHanded)
+                {
+                    indices = indices.FlipTriangle();
                 }
+
+                subMeshes.Add(indices);
             }
 
             return subMeshes;
@@ -1082,34 +1077,47 @@ namespace UniVgo2.Porters
 
                 foreach (BlendShapeContext blendShape in meshContext.BlendShapesContext.BlendShapeContexts)
                 {
+                    Vector3[] deltaPositions;
+
                     if (blendShape.Positions?.Length > 0)
                     {
-                        if (blendShape.Positions.Length == mesh.vertexCount)
-                        {
-                            Vector3[] deltaPositions = blendShape.Positions;
-
-                            Vector3[]? deltaNormals = null;
-                            if ((meshContext.Normals != null) &&
-                                (meshContext.Normals.Length == mesh.vertexCount) &&
-                                (blendShape.Normals.Count() == blendShape.Positions.Count()))
-                            {
-                                deltaNormals = blendShape.Normals;
-                            }
-
-                            mesh.AddBlendShapeFrame(blendShape.Name, frameWeight: 100.0f, deltaPositions, deltaNormals, deltaTangents: null);
-                        }
-                        else
+                        if (blendShape.Positions.Length != mesh.vertexCount)
                         {
                             Debug.LogWarningFormat("May be partial primitive has blendShape. Require separate mesh or extend blend shape, but not implemented: {0}", blendShape.Name);
+                            continue;
                         }
+
+                        deltaPositions = blendShape.Positions;
                     }
                     else
                     {
                         emptyVertices ??= new Vector3[mesh.vertexCount];
-
-                        // add empty blend shape for keep blend shape index
-                        mesh.AddBlendShapeFrame(blendShape.Name, frameWeight: 100.0f, emptyVertices, deltaNormals: null, deltaTangents: null);
+                        deltaPositions = emptyVertices;
                     }
+
+                    Vector3[]? deltaNormals = null;
+
+                    if ((meshContext.Normals != null) &&
+                        (meshContext.Normals.Length == mesh.vertexCount) &&
+                        (blendShape.Normals != null) &&
+                        (blendShape.Normals.Length == mesh.vertexCount))
+                    {
+                        deltaNormals = blendShape.Normals;
+                    }
+
+                    Vector3[]? deltaTangents = null;
+
+                    if (blendShape.Tangents != null)
+                    {
+                        if (blendShape.Tangents.Length != mesh.vertexCount)
+                        {
+                            throw new FormatException($"Blend shape '{blendShape.Name}' tangent count does not match the mesh vertex count.");
+                        }
+
+                        deltaTangents = blendShape.Tangents;
+                    }
+
+                    mesh.AddBlendShapeFrame(blendShape.Name, frameWeight: 100.0f, deltaPositions, deltaNormals, deltaTangents);
                 }
             }
 
@@ -1129,7 +1137,13 @@ namespace UniVgo2.Porters
         protected virtual BoneWeight ConvertJointAndWeightToBoneWeight(in Vector4Ushort joint, in Vector4 weight)
         {
             float sum = weight.x + weight.y + weight.z + weight.w;
-            float f = 1.0f / sum;
+
+            if (sum == 0.0f && (weight.x != 0.0f || weight.y != 0.0f || weight.z != 0.0f || weight.w != 0.0f))
+            {
+                throw new FormatException("Bone weights sum to zero but contain nonzero values.");
+            }
+
+            float divisor = sum == 0.0f ? 1.0f : sum;
 
             BoneWeight boneWeight = new BoneWeight
             {
@@ -1137,10 +1151,10 @@ namespace UniVgo2.Porters
                 boneIndex1 = joint.Y,
                 boneIndex2 = joint.Z,
                 boneIndex3 = joint.W,
-                weight0 = weight.x * f,
-                weight1 = weight.y * f,
-                weight2 = weight.z * f,
-                weight3 = weight.w * f,
+                weight0 = weight.x / divisor,
+                weight1 = weight.y / divisor,
+                weight2 = weight.z / divisor,
+                weight3 = weight.w / divisor,
             };
 
             return boneWeight;

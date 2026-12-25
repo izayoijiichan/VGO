@@ -335,6 +335,19 @@ namespace UniVgo2
                     return;
                 }
 
+                var bones = renderer.bones;
+
+                if (bones == null || bones.Length == 0)
+                {
+                    vgoStorage.Layout.skins.Add(new VgoSkin
+                    {
+                        skeleton = modelAsset.TransformList.IndexOf(renderer.rootBone),
+                        joints = Array.Empty<int>(),
+                    });
+
+                    continue;
+                }
+
                 if (vgoStorage.GeometryCoordinate == VgoGeometryCoordinate.RightHanded)
                 {
                     matrices = renderer.sharedMesh.bindposes.Select(y => y.ReverseZ()).ToArray();
@@ -352,16 +365,15 @@ namespace UniVgo2
                     skeleton = modelAsset.TransformList.IndexOf(renderer.rootBone),
                 };
 
-                int[] joints = new int[renderer.bones.Length];
+                int[] joints = new int[bones.Length];
 
-                for (int boneIndex = 0; boneIndex < renderer.bones.Length; boneIndex++)
+                for (int boneIndex = 0; boneIndex < bones.Length; boneIndex++)
                 {
-                    Transform? boneTransform = renderer.bones[boneIndex];
+                    Transform? boneTransform = bones[boneIndex];
 
                     if (boneTransform == null)
                     {
-                        Debug.LogWarning($"SkinnedMeshRenderer: {renderer.name} bones[{boneIndex}] is null.");
-
+                        joints[boneIndex] = -1;
                         continue;
                     }
 
@@ -369,9 +381,7 @@ namespace UniVgo2
 
                     if (jointTransformIndex == -1)
                     {
-                        Debug.LogWarning($"SkinnedMeshRenderer: {renderer.name} bones[{boneIndex}] is not contains in Transform list.");
-
-                        continue;
+                        throw new InvalidOperationException($"SkinnedMeshRenderer '{renderer.name}' bones[{boneIndex}] is outside the export hierarchy.");
                     }
 
                     joints[boneIndex] = jointTransformIndex;
@@ -558,7 +568,7 @@ namespace UniVgo2
                             name = renderer.name,
                             enabled = renderer.enabled,
                             mesh = meshIndex,
-                            materials = renderer.sharedMaterials.Select(m => materialList.IndexOf(m)).ToList(),
+                            materials = renderer.sharedMaterials.Select(m => m == null ? -1 : materialList.IndexOf(m)).ToList(),
                         };
 
                         if (gameObject.TryGetComponentEx(out VgoBlendShape vgoBlendShapeComponent))
@@ -849,6 +859,7 @@ namespace UniVgo2
                 VgoParticleSystem vgoParticleSystem = _ParticleSystemExporter.Create(
                     particleSystemAsset.ParticleSystem,
                     particleSystemAsset.ParticleSystemRenderer,
+                    modelAsset.MaterialList,
                     vgoStorage,
                     _TextureExporter.ExportTextureDelegate
                 );

@@ -63,7 +63,7 @@ namespace UniVgo2.Porters
             }
             if (vgoParticleSystem.velocityOverLifetime != null)
             {
-                SetModuleValue(particleSystem, vgoParticleSystem.velocityOverLifetime);
+                SetModuleValue(particleSystem, vgoParticleSystem.velocityOverLifetime, geometryCoordinate);
             }
             if (vgoParticleSystem.limitVelocityOverLifetime != null)
             {
@@ -75,7 +75,7 @@ namespace UniVgo2.Porters
             }
             if (vgoParticleSystem.forceOverLifetime != null)
             {
-                SetModuleValue(particleSystem, vgoParticleSystem.forceOverLifetime);
+                SetModuleValue(particleSystem, vgoParticleSystem.forceOverLifetime, geometryCoordinate);
             }
             if (vgoParticleSystem.colorOverLifetime != null)
             {
@@ -95,11 +95,11 @@ namespace UniVgo2.Porters
             }
             if (vgoParticleSystem.rotationOverLifetime != null)
             {
-                SetModuleValue(particleSystem, vgoParticleSystem.rotationOverLifetime);
+                SetModuleValue(particleSystem, vgoParticleSystem.rotationOverLifetime, geometryCoordinate);
             }
             if (vgoParticleSystem.rotationBySpeed != null)
             {
-                SetModuleValue(particleSystem, vgoParticleSystem.rotationBySpeed);
+                SetModuleValue(particleSystem, vgoParticleSystem.rotationBySpeed, geometryCoordinate);
             }
             if (vgoParticleSystem.externalForces != null)
             {
@@ -217,8 +217,17 @@ namespace UniVgo2.Porters
 
             if (vgoModule.startRotation3D)
             {
-                module.startRotationX = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.startRotationX);
-                module.startRotationY = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.startRotationY);
+                var startRotationX = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.startRotationX);
+                var startRotationY = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.startRotationY);
+
+                if (geometryCoordinate == VgoGeometryCoordinate.RightHanded)
+                {
+                    startRotationX = VgoParticleSystemMinMaxCurveConverter.Reverse(startRotationX);
+                    startRotationY = VgoParticleSystemMinMaxCurveConverter.Reverse(startRotationY);
+                }
+
+                module.startRotationX = startRotationX;
+                module.startRotationY = startRotationY;
                 module.startRotationZ = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.startRotationZ);
                 module.startRotationXMultiplier = vgoModule.StartRotationXMultiplier;
                 module.startRotationYMultiplier = vgoModule.StartRotationYMultiplier;
@@ -353,7 +362,8 @@ namespace UniVgo2.Porters
             module.textureBilinearFiltering = vgoModule.textureBilinearFiltering;
             module.textureUVChannel = vgoModule.textureUVChannel;
             module.position = vgoModule.position.ToUnityVector3(Vector3.zero, geometryCoordinate);
-            module.rotation = vgoModule.rotation.ToUnityVector3(Vector3.zero, geometryCoordinate);
+            Vector3 rotation = vgoModule.rotation.ToUnityVector3(Vector3.zero);
+            module.rotation = geometryCoordinate == VgoGeometryCoordinate.RightHanded ? rotation.ReverseEulerZ() : rotation;
             module.scale = vgoModule.scale.ToUnityVector3(Vector3.one);
             module.alignToDirection = vgoModule.alignToDirection;
             module.randomPositionAmount = vgoModule.randomPositionAmount;
@@ -366,7 +376,8 @@ namespace UniVgo2.Porters
         /// </summary>
         /// <param name="particleSystem"></param>
         /// <param name="vgoModule"></param>
-        protected virtual void SetModuleValue(ParticleSystem particleSystem, in VGO_PS_VelocityOverLifetimeModule vgoModule)
+        /// <param name="geometryCoordinate"></param>
+        protected virtual void SetModuleValue(ParticleSystem particleSystem, in VGO_PS_VelocityOverLifetimeModule vgoModule, in VgoGeometryCoordinate geometryCoordinate)
         {
             if (vgoModule == null)
             {
@@ -405,6 +416,14 @@ namespace UniVgo2.Porters
 
             module.speedModifier = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.speedModifier);
             module.speedModifierMultiplier = vgoModule.speedModifierMultiplier;
+
+            if (geometryCoordinate == VgoGeometryCoordinate.RightHanded)
+            {
+                module.z = VgoParticleSystemMinMaxCurveConverter.Reverse(module.z);
+                module.orbitalX = VgoParticleSystemMinMaxCurveConverter.Reverse(module.orbitalX);
+                module.orbitalY = VgoParticleSystemMinMaxCurveConverter.Reverse(module.orbitalY);
+                module.orbitalOffsetZ = VgoParticleSystemMinMaxCurveConverter.Reverse(module.orbitalOffsetZ);
+            }
         }
 
         /// <summary>
@@ -472,7 +491,8 @@ namespace UniVgo2.Porters
         /// </summary>
         /// <param name="particleSystem"></param>
         /// <param name="vgoModule"></param>
-        protected virtual void SetModuleValue(ParticleSystem particleSystem, in VGO_PS_ForceOverLifetimeModule vgoModule)
+        /// <param name="geometryCoordinate"></param>
+        protected virtual void SetModuleValue(ParticleSystem particleSystem, in VGO_PS_ForceOverLifetimeModule vgoModule, in VgoGeometryCoordinate geometryCoordinate)
         {
             if (vgoModule == null)
             {
@@ -490,6 +510,11 @@ namespace UniVgo2.Porters
             module.zMultiplier = vgoModule.zMultiplier;
             module.space = (UnityEngine.ParticleSystemSimulationSpace)vgoModule.space;
             module.randomized = vgoModule.randomized;
+
+            if (geometryCoordinate == VgoGeometryCoordinate.RightHanded)
+            {
+                module.z = VgoParticleSystemMinMaxCurveConverter.Reverse(module.z);
+            }
         }
 
         /// <summary>
@@ -602,7 +627,8 @@ namespace UniVgo2.Porters
         /// </summary>
         /// <param name="particleSystem"></param>
         /// <param name="vgoModule"></param>
-        protected virtual void SetModuleValue(ParticleSystem particleSystem, in VGO_PS_RotationOverLifetimeModule vgoModule)
+        /// <param name="geometryCoordinate"></param>
+        protected virtual void SetModuleValue(ParticleSystem particleSystem, in VGO_PS_RotationOverLifetimeModule vgoModule, in VgoGeometryCoordinate geometryCoordinate)
         {
             if (vgoModule == null)
             {
@@ -616,8 +642,15 @@ namespace UniVgo2.Porters
 
             if (vgoModule.separateAxes)
             {
-                module.x = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.x);
-                module.y = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.y);
+                var x = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.x);
+                var y = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.y);
+                if (geometryCoordinate == VgoGeometryCoordinate.RightHanded)
+                {
+                    x = VgoParticleSystemMinMaxCurveConverter.Reverse(x);
+                    y = VgoParticleSystemMinMaxCurveConverter.Reverse(y);
+                }
+                module.x = x;
+                module.y = y;
                 module.z = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.z);
                 module.xMultiplier = vgoModule.xMultiplier;
                 module.yMultiplier = vgoModule.yMultiplier;
@@ -625,8 +658,8 @@ namespace UniVgo2.Porters
             }
             else
             {
-                module.x = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.x);
-                module.xMultiplier = vgoModule.xMultiplier;
+                module.z = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.x);
+                module.zMultiplier = vgoModule.xMultiplier;
             }
         }
 
@@ -635,7 +668,8 @@ namespace UniVgo2.Porters
         /// </summary>
         /// <param name="particleSystem"></param>
         /// <param name="vgoModule"></param>
-        protected virtual void SetModuleValue(ParticleSystem particleSystem, in VGO_PS_RotationBySpeedModule vgoModule)
+        /// <param name="geometryCoordinate"></param>
+        protected virtual void SetModuleValue(ParticleSystem particleSystem, in VGO_PS_RotationBySpeedModule vgoModule, in VgoGeometryCoordinate geometryCoordinate)
         {
             if (vgoModule == null)
             {
@@ -649,8 +683,15 @@ namespace UniVgo2.Porters
 
             if (vgoModule.separateAxes)
             {
-                module.x = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.x);
-                module.y = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.y);
+                var x = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.x);
+                var y = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.y);
+                if (geometryCoordinate == VgoGeometryCoordinate.RightHanded)
+                {
+                    x = VgoParticleSystemMinMaxCurveConverter.Reverse(x);
+                    y = VgoParticleSystemMinMaxCurveConverter.Reverse(y);
+                }
+                module.x = x;
+                module.y = y;
                 module.z = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.z);
                 module.xMultiplier = vgoModule.xMultiplier;
                 module.yMultiplier = vgoModule.yMultiplier;
@@ -658,8 +699,8 @@ namespace UniVgo2.Porters
             }
             else
             {
-                module.x = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.x);
-                module.xMultiplier = vgoModule.xMultiplier;
+                module.z = VgoParticleSystemMinMaxCurveConverter.CreateMinMaxCurve(vgoModule.x);
+                module.zMultiplier = vgoModule.xMultiplier;
             }
 
             module.range = vgoModule.range.GetValueOrDefault(System.Numerics.Vector2.Zero).ToUnityVector2();

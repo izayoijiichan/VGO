@@ -61,7 +61,9 @@ namespace UniVgo2.Converters
                 ? RenderTextureReadWrite.Linear
                 : RenderTextureReadWrite.sRGB;
 
-            var renderTexture = new RenderTexture(source.width, source.height, depth: 0, RenderTextureFormat.ARGB32, readWrite);
+            using var resources = new TextureTemporaryResources(restoreRenderTexture: true);
+
+            RenderTexture renderTexture = resources.Track(new RenderTexture(source.width, source.height, depth: 0, RenderTextureFormat.ARGB32, readWrite));
 
             using (var scope = new ColorSpaceScope(readWrite))
             {
@@ -75,7 +77,9 @@ namespace UniVgo2.Converters
                 }
             }
 
-            var dest = new Texture2D(source.width, source.height, TextureFormat.ARGB32, mipChain: false, linear: (readWrite == RenderTextureReadWrite.Linear));
+            Texture2D dest = resources.Track(new Texture2D(source.width, source.height, TextureFormat.ARGB32, mipChain: false, linear: (readWrite == RenderTextureReadWrite.Linear)));
+
+            RenderTexture.active = renderTexture;
 
             dest.ReadPixels(new Rect(x: 0, y: 0, source.width, source.height), destX: 0, destY: 0, recalculateMipMaps: false);
 
@@ -90,18 +94,7 @@ namespace UniVgo2.Converters
 
             dest.Apply();
 
-            RenderTexture.active = null;
-
-            if (Application.isEditor)
-            {
-                UnityEngine.Object.DestroyImmediate(renderTexture);
-            }
-            else
-            {
-                UnityEngine.Object.Destroy(renderTexture);
-            }
-
-            return dest;
+            return resources.Keep(dest);
         }
 
         /// <summary>
@@ -117,15 +110,17 @@ namespace UniVgo2.Converters
                 ? RenderTextureReadWrite.Linear
                 : RenderTextureReadWrite.sRGB;
 
-            var renderTexture = new RenderTexture(source.width, source.height, depth: 0, RenderTextureFormat.ARGB32, readWrite);
+            using var resources = new TextureTemporaryResources(restoreRenderTexture: true);
+
+            RenderTexture renderTexture = resources.Track(new RenderTexture(source.width, source.height, depth: 0, RenderTextureFormat.ARGB32, readWrite));
 
             RenderTexture? convertedRenderTexture = (converter == null)
                 ? null
-                : new RenderTexture(source.width, source.height, depth: 0, RenderTextureFormat.ARGB32, readWrite);
+                : resources.Track(new RenderTexture(source.width, source.height, depth: 0, RenderTextureFormat.ARGB32, readWrite));
 
-            var readbackTexture = new Texture2D(source.width, source.height, TextureFormat.ARGB32, mipChain: false, linear: readWrite == RenderTextureReadWrite.Linear);
+            Texture2D readbackTexture = resources.Track(new Texture2D(source.width, source.height, TextureFormat.ARGB32, mipChain: false, linear: readWrite == RenderTextureReadWrite.Linear));
 
-            var dest = new Texture2DArray(source.width, source.height, source.depth, TextureFormat.ARGB32, mipChain: false, linear: readWrite == RenderTextureReadWrite.Linear);
+            Texture2DArray dest = resources.Track(new Texture2DArray(source.width, source.height, source.depth, TextureFormat.ARGB32, mipChain: false, linear: readWrite == RenderTextureReadWrite.Linear));
 
             using (var scope = new ColorSpaceScope(readWrite))
             {
@@ -163,32 +158,7 @@ namespace UniVgo2.Converters
 
             dest.Apply();
 
-            RenderTexture.active = null;
-
-            if (Application.isEditor)
-            {
-                UnityEngine.Object.DestroyImmediate(renderTexture);
-
-                if (convertedRenderTexture != null)
-                {
-                    UnityEngine.Object.DestroyImmediate(convertedRenderTexture);
-                }
-
-                UnityEngine.Object.DestroyImmediate(readbackTexture);
-            }
-            else
-            {
-                UnityEngine.Object.Destroy(renderTexture);
-
-                if (convertedRenderTexture != null)
-                {
-                    UnityEngine.Object.Destroy(convertedRenderTexture);
-                }
-
-                UnityEngine.Object.Destroy(readbackTexture);
-            }
-
-            return dest;
+            return resources.Keep(dest);
         }
 
         /// <summary>
@@ -204,15 +174,17 @@ namespace UniVgo2.Converters
                 ? RenderTextureReadWrite.Linear
                 : RenderTextureReadWrite.sRGB;
 
-            var renderTexture = new RenderTexture(source.width, source.height, depth: 0, RenderTextureFormat.ARGB32, readWrite);
+            using var resources = new TextureTemporaryResources(restoreRenderTexture: true);
+
+            RenderTexture renderTexture = resources.Track(new RenderTexture(source.width, source.height, depth: 0, RenderTextureFormat.ARGB32, readWrite));
 
             RenderTexture? convertedRenderTexture = (converter == null)
                 ? null
-                : new RenderTexture(source.width, source.height, depth: 0, RenderTextureFormat.ARGB32, readWrite);
+                : resources.Track(new RenderTexture(source.width, source.height, depth: 0, RenderTextureFormat.ARGB32, readWrite));
 
-            var readbackTexture = new Texture2D(source.width, source.height, TextureFormat.ARGB32, mipChain: false, linear: readWrite == RenderTextureReadWrite.Linear);
+            Texture2D readbackTexture = resources.Track(new Texture2D(source.width, source.height, TextureFormat.ARGB32, mipChain: false, linear: readWrite == RenderTextureReadWrite.Linear));
 
-            var dest = new Texture3D(source.width, source.height, source.depth, TextureFormat.ARGB32, mipChain: false);
+            Texture3D dest = resources.Track(new Texture3D(source.width, source.height, source.depth, TextureFormat.ARGB32, mipChain: false));
 
             Color32[] pixels = new Color32[source.width * source.height * source.depth];
 
@@ -254,32 +226,7 @@ namespace UniVgo2.Converters
 
             dest.Apply();
 
-            RenderTexture.active = null;
-
-            if (Application.isEditor)
-            {
-                UnityEngine.Object.DestroyImmediate(renderTexture);
-
-                if (convertedRenderTexture != null)
-                {
-                    UnityEngine.Object.DestroyImmediate(convertedRenderTexture);
-                }
-
-                UnityEngine.Object.DestroyImmediate(readbackTexture);
-            }
-            else
-            {
-                UnityEngine.Object.Destroy(renderTexture);
-
-                if (convertedRenderTexture != null)
-                {
-                    UnityEngine.Object.Destroy(convertedRenderTexture);
-                }
-
-                UnityEngine.Object.Destroy(readbackTexture);
-            }
-
-            return dest;
+            return resources.Keep(dest);
         }
 
         #endregion

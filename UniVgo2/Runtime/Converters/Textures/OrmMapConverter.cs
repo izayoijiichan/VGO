@@ -23,6 +23,9 @@ namespace UniVgo2.Converters
     ///   G: Roughness
     ///   B: Metallic
     ///   A: (not used)
+    ///
+    /// Roughness and smoothness factor parameters are retained for API compatibility;
+    /// material factors are not baked into the texture pixels.
     /// </remarks>
     public class OrmMapConverter : TextureConverterBase
     {
@@ -69,7 +72,9 @@ namespace UniVgo2.Converters
         /// <returns></returns>
         public Texture2D GetImportTexture2D(in Texture2D texture, in VgoColorSpaceType colorSpaceType, in float roughnessFactor)
         {
-            Texture2D copyTexture = CopyTexture2D(texture, colorSpaceType);
+            using var resources = new TextureTemporaryResources();
+
+            Texture2D copyTexture = resources.Track(CopyTexture2D(texture, colorSpaceType));
 
             Color32[] pixels = copyTexture.GetPixels32();
 
@@ -82,7 +87,7 @@ namespace UniVgo2.Converters
 
             copyTexture.Apply();
 
-            return copyTexture;
+            return resources.Keep(copyTexture);
         }
 
         /// <summary>
@@ -94,7 +99,9 @@ namespace UniVgo2.Converters
         /// <returns></returns>
         public Texture2DArray GetImportTexture2DArray(in Texture2DArray texture, in VgoColorSpaceType colorSpaceType, in float roughnessFactor)
         {
-            Texture2DArray copyTexture = CopyTexture2DArray(texture, colorSpaceType);
+            using var resources = new TextureTemporaryResources();
+
+            Texture2DArray copyTexture = resources.Track(CopyTexture2DArray(texture, colorSpaceType));
 
             for (int arrayElement = 0; arrayElement < texture.depth; arrayElement++)
             {
@@ -110,7 +117,7 @@ namespace UniVgo2.Converters
 
             copyTexture.Apply();
 
-            return copyTexture;
+            return resources.Keep(copyTexture);
         }
 
         /// <summary>
@@ -122,7 +129,9 @@ namespace UniVgo2.Converters
         /// <returns></returns>
         public Texture3D GetImportTexture3D(in Texture3D texture, in VgoColorSpaceType colorSpaceType, in float roughnessFactor)
         {
-            Texture3D copyTexture = CopyTexture3D(texture, colorSpaceType);
+            using var resources = new TextureTemporaryResources();
+
+            Texture3D copyTexture = resources.Track(CopyTexture3D(texture, colorSpaceType));
 
             Color32[] pixels = copyTexture.GetPixels32();
 
@@ -135,7 +144,7 @@ namespace UniVgo2.Converters
 
             copyTexture.Apply();
 
-            return copyTexture;
+            return resources.Keep(copyTexture);
         }
 
         #endregion
@@ -183,7 +192,9 @@ namespace UniVgo2.Converters
         /// <returns></returns>
         public Texture2D GetExportTexture2D(in Texture2D texture, in VgoColorSpaceType colorSpaceType, in float smoothnessFactor)
         {
-            Texture2D copyTexture = CopyTexture2D(texture, colorSpaceType);
+            using var resources = new TextureTemporaryResources();
+
+            Texture2D copyTexture = resources.Track(CopyTexture2D(texture, colorSpaceType));
 
             Color32[] pixels = copyTexture.GetPixels32();
 
@@ -196,7 +207,7 @@ namespace UniVgo2.Converters
 
             copyTexture.Apply();
 
-            return copyTexture;
+            return resources.Keep(copyTexture);
         }
 
         /// <summary>
@@ -208,7 +219,9 @@ namespace UniVgo2.Converters
         /// <returns></returns>
         public Texture2DArray GetExportTexture2DArray(in Texture2DArray texture, in VgoColorSpaceType colorSpaceType, in float smoothnessFactor)
         {
-            Texture2DArray copyTexture = CopyTexture2DArray(texture, colorSpaceType);
+            using var resources = new TextureTemporaryResources();
+
+            Texture2DArray copyTexture = resources.Track(CopyTexture2DArray(texture, colorSpaceType));
 
             for (int arrayElement = 0; arrayElement < texture.depth; arrayElement++)
             {
@@ -224,7 +237,7 @@ namespace UniVgo2.Converters
 
             copyTexture.Apply();
 
-            return copyTexture;
+            return resources.Keep(copyTexture);
         }
 
         /// <summary>
@@ -236,7 +249,9 @@ namespace UniVgo2.Converters
         /// <returns></returns>
         public Texture3D GetExportTexture3D(in Texture3D texture, in VgoColorSpaceType colorSpaceType, in float smoothnessFactor)
         {
-            Texture3D copyTexture = CopyTexture3D(texture, colorSpaceType);
+            using var resources = new TextureTemporaryResources();
+
+            Texture3D copyTexture = resources.Track(CopyTexture3D(texture, colorSpaceType));
 
             Color32[] pixels = copyTexture.GetPixels32();
 
@@ -249,7 +264,7 @@ namespace UniVgo2.Converters
 
             copyTexture.Apply();
 
-            return copyTexture;
+            return resources.Keep(copyTexture);
         }
 
         #endregion
@@ -269,9 +284,7 @@ namespace UniVgo2.Converters
             byte roughness = src.g;
             byte metallic = src.b;
 
-            int pixelRoughness = (int)(roughness * roughnessFactor);
-
-            byte smoothness = (byte)Mathf.Clamp(255 - pixelRoughness, 0, 255);
+            byte smoothness = (byte)(255 - roughness);
 
             // Unity
             return new Color32
@@ -296,9 +309,7 @@ namespace UniVgo2.Converters
             byte occlusion = src.g;
             byte smoothness = src.a;
 
-            int pixelSmoothness = (int)(smoothness * smoothnessFactor);
-
-            byte roughness = (byte)Mathf.Clamp(255 - pixelSmoothness, 0, 255);
+            byte roughness = (byte)(255 - smoothness);
 
             // glTF
             return new Color32

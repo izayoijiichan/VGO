@@ -55,14 +55,10 @@ namespace UniVgo2.Converters
                     };
 
                 case UnityEngine.ParticleSystemGradientMode.RandomColor:
-                    // @notice
                     return new VGO_PS_MinMaxGradient()
                     {
                         mode = global::Vgo.Core.ParticleSystemGradientMode.RandomColor,
-                        colorMin = minMaxGradient.colorMin.linear.ToVgoColor4(),
-                        colorMax = minMaxGradient.colorMax.linear.ToVgoColor4(),
-                        gradientMin = VgoGradientConverter.CreateOrDefaultFrom(minMaxGradient.gradientMin),
-                        gradientMax = VgoGradientConverter.CreateOrDefaultFrom(minMaxGradient.gradientMax),
+                        gradient = VgoGradientConverter.CreateOrDefaultFrom(minMaxGradient.gradient),
                     };
 
                 default:
@@ -108,19 +104,10 @@ namespace UniVgo2.Converters
                     );
 
                 case global::Vgo.Core.ParticleSystemGradientMode.RandomColor:
-                    // @notice
-                    //var minMaxGradient = new MinMaxGradient(
-                    //    min: VgoGradientConverter.CreateGradient(vgoMinMaxGradient.gradientMin),
-                    //    max: VgoGradientConverter.CreateGradient(vgoMinMaxGradient.gradientMax)
-                    //);
-                    var minMaxGradient = new MinMaxGradient(
-                        min: vgoMinMaxGradient.colorMin.ToUnityColor().gamma,
-                        max: vgoMinMaxGradient.colorMax.ToUnityColor().gamma
-                    )
+                    return new MinMaxGradient(VgoGradientConverter.CreateGradientOrDefault(vgoMinMaxGradient.gradient))
                     {
                         mode = UnityEngine.ParticleSystemGradientMode.RandomColor
                     };
-                    return minMaxGradient;
 
                 default:
                     return default;

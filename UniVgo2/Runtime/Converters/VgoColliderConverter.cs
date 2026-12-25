@@ -30,7 +30,7 @@ namespace UniVgo2.Converters
                     enabled = boxCollider.enabled,
                     isTrigger = boxCollider.isTrigger,
                     center = boxCollider.center.ToNullableNumericsVector3(Vector3.zero, geometryCoordinate),
-                    size = boxCollider.size.ToNullableNumericsVector3(Vector3.one, geometryCoordinate),
+                    size = boxCollider.size.ToNullableNumericsVector3(Vector3.one),
                     physicMaterial = VgoPhysicMaterialConverter.CreateOrDefaultFrom(collider.sharedMaterial),
                 };
             }
@@ -121,7 +121,7 @@ namespace UniVgo2.Converters
                     boxCollider.enabled = vgoCollider.enabled;
                     boxCollider.isTrigger = vgoCollider.isTrigger;
                     boxCollider.center = vgoCollider.center.ToUnityVector3(Vector3.zero, geometryCoordinate);
-                    boxCollider.size = vgoCollider.size.ToUnityVector3(Vector3.one, geometryCoordinate);
+                    boxCollider.size = vgoCollider.size.ToUnityVector3(Vector3.one);
                     if (vgoCollider.physicMaterial != null)
                     {
                         boxCollider.sharedMaterial = VgoPhysicMaterialConverter.ToPhysicMaterial(vgoCollider.physicMaterial);

@@ -209,7 +209,7 @@ namespace Vgo.Core
 
             foreach (string key in other.Keys)
             {
-                if (other.ContainsKey(key) == false)
+                if (ContainsKey(key) == false)
                 {
                     return false;
                 }

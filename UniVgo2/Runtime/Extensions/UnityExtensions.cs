@@ -113,6 +113,14 @@ namespace UniVgo2
         }
 
         /// <summary>
+        /// Reflect Euler rotation angles across the Z axis.
+        /// </summary>
+        public static Vector3 ReverseEulerZ(this in Vector3 angles)
+        {
+            return new Vector3(-angles.x, -angles.y, angles.z);
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="v"></param>
@@ -145,18 +153,22 @@ namespace UniVgo2
         }
 
         /// <summary>
-        /// 
+        /// Reflect a matrix across the Z axis without decomposing it.
         /// </summary>
-        /// <param name="m"></param>
-        /// <returns></returns>
+        /// <param name="m">The matrix to convert.</param>
+        /// <returns>The converted matrix.</returns>
         public static Matrix4x4 ReverseZ(this in Matrix4x4 m)
         {
-            m.SetTRS(
-                m.ExtractTranslation().ReverseZ(),
-                m.ExtractRotation().ReverseZ(),
-                m.ExtractScale());
+            var result = m;
 
-            return m;
+            result.m02 = -result.m02;
+            result.m12 = -result.m12;
+            result.m20 = -result.m20;
+            result.m21 = -result.m21;
+            result.m23 = -result.m23;
+            result.m32 = -result.m32;
+
+            return result;
         }
 
         /// <summary>

@@ -40,7 +40,7 @@ namespace UniVgo2
                 AlphaClip = vgoMaterial.GetIntOrDefault(Property.AlphaClip, 0) == 1,
                 AlphaToMask = vgoMaterial.GetIntOrDefault(Property.AlphaToMask, 0) == 1,
                 Cutoff = vgoMaterial.GetSafeFloat(Property.Cutoff, PropertyRange.Cutoff),
-                ReceiveShadows = vgoMaterial.GetIntOrDefault(Property.AlphaClip, 0) == 1,
+                ReceiveShadows = vgoMaterial.GetIntOrDefault(Property.ReceiveShadows, 0) == 1,
 
                 // Base
                 BaseColor = vgoMaterial.GetColorOrDefault(Property.BaseColor, Color.white).gamma,
@@ -60,7 +60,7 @@ namespace UniVgo2
 
                 // Emission Map
                 //EmissionEnabled = vgoMaterial.GetIntOrDefault(Property.EmissionEnabled, 0) == 1,
-                EmissionColor = vgoMaterial.GetColorOrDefault(Property.BaseColor, new Color(0.0f, 0.0f, 0.0f)).gamma,
+                EmissionColor = vgoMaterial.GetColorOrDefault(Property.EmissionColor, new Color(0.0f, 0.0f, 0.0f)).gamma,
                 EmissionMap = null,
 
                 FlipbookBlending = vgoMaterial.GetIntOrDefault(Property.FlipbookBlending, 0) == 1,

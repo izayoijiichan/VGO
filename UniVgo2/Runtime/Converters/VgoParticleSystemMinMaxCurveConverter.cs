@@ -8,6 +8,7 @@ namespace UniVgo2.Converters
     using global::Vgo.Core;
     using global::Vgo.Core.Schema.ParticleSystems;
     using System;
+    using UnityEngine;
     using static UnityEngine.ParticleSystem;
 
     /// <summary>
@@ -106,6 +107,43 @@ namespace UniVgo2.Converters
                 default:
                     return default;
             }
+        }
+
+        internal static MinMaxCurve Reverse(MinMaxCurve value)
+        {
+            switch (value.mode)
+            {
+                case UnityEngine.ParticleSystemCurveMode.Constant:
+                    return new MinMaxCurve(-value.constant);
+                case UnityEngine.ParticleSystemCurveMode.Curve:
+                    return new MinMaxCurve(value.curveMultiplier, ReverseCurve(value.curve));
+                case UnityEngine.ParticleSystemCurveMode.TwoConstants:
+                    return new MinMaxCurve(-value.constantMax, -value.constantMin);
+                case UnityEngine.ParticleSystemCurveMode.TwoCurves:
+                    return new MinMaxCurve(value.curveMultiplier, ReverseCurve(value.curveMax), ReverseCurve(value.curveMin));
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(value), value.mode, "Unsupported particle curve mode.");
+            }
+        }
+
+        private static AnimationCurve? ReverseCurve(AnimationCurve? curve)
+        {
+            if (curve == null)
+            {
+                return null;
+            }
+
+            Keyframe[] keys = curve.keys;
+
+            for (int i = 0; i < keys.Length; i++)
+            {
+                keys[i].value = -keys[i].value;
+
+                if (!float.IsInfinity(keys[i].inTangent)) keys[i].inTangent = -keys[i].inTangent;
+                if (!float.IsInfinity(keys[i].outTangent)) keys[i].outTangent = -keys[i].outTangent;
+            }
+
+            return new AnimationCurve(keys) { preWrapMode = curve.preWrapMode, postWrapMode = curve.postWrapMode };
         }
     }
 }

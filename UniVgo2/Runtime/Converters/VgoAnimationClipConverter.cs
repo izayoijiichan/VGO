@@ -70,6 +70,13 @@ namespace UniVgo2.Converters
                         vgoCurveBinding.propertyName = curveBinding.propertyName;
                     }
 
+                    if (animationCurve != null
+                        && geometryCoordinate == VgoGeometryCoordinate.RightHanded
+                        && ShouldReverseCurve(curveBinding.type, curveBinding.propertyName))
+                    {
+                        ReverseCurve(animationCurve);
+                    }
+
                     vgoCurveBinding.animationCurve = VgoAnimationCurveConverter.CreateOrDefaultFrom(animationCurve);
 
                     vgoAnimationClip.curveBindings.Add(vgoCurveBinding);
@@ -178,11 +185,18 @@ namespace UniVgo2.Converters
                             continue;
                         }
 
+                        if (geometryCoordinate == VgoGeometryCoordinate.RightHanded &&
+                            ShouldReverseCurve(type, propertyName))
+                        {
+                            ReverseCurve(animationCurve);
+                        }
+
                         animationClip.SetCurve(relativePath: string.Empty, type, propertyName, animationCurve);
                     }
                 }
-                catch
+                catch (Exception ex)
                 {
+                    Debug.LogException(ex);
                     animationClip.ClearCurves();
                 }
             }
@@ -203,6 +217,44 @@ namespace UniVgo2.Converters
             }
 
             return CreateAnimationClip(vgoAnimationClip, geometryCoordinate);
+        }
+
+        private static bool ShouldReverseCurve(Type type, string propertyName)
+        {
+            if (type != typeof(Transform))
+            {
+                return false;
+            }
+
+            return propertyName == "m_LocalPosition.z" || propertyName == "LocalPosition.z" ||
+                propertyName == "m_LocalRotation.x" || propertyName == "LocalRotation.x" ||
+                propertyName == "m_LocalRotation.y" || propertyName == "LocalRotation.y" ||
+                propertyName == "localEulerAnglesRaw.x" || propertyName == "localEulerAnglesRaw.y" ||
+                propertyName == "localEulerAnglesBaked.x" || propertyName == "localEulerAnglesBaked.y" ||
+                propertyName == "localEulerAngles.x" || propertyName == "localEulerAngles.y" ||
+                propertyName == "m_LocalEulerAnglesHint.x" || propertyName == "m_LocalEulerAnglesHint.y";
+        }
+
+        private static void ReverseCurve(AnimationCurve curve)
+        {
+            Keyframe[] keys = curve.keys;
+
+            for (int i = 0; i < keys.Length; i++)
+            {
+                keys[i].value = -keys[i].value;
+
+                if (float.IsInfinity(keys[i].inTangent) == false)
+                {
+                    keys[i].inTangent = -keys[i].inTangent;
+                }
+
+                if (float.IsInfinity(keys[i].outTangent) == false)
+                {
+                    keys[i].outTangent = -keys[i].outTangent;
+                }
+            }
+
+            curve.keys = keys;
         }
     }
 }

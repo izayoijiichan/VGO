@@ -60,22 +60,24 @@ You can easily run-time load a VGO file by writing a few scripts.
 
 
 ~~~csharp
-    using System;
+    using System.IO;
     using UnityEngine;
     using UniVgo2;
 
     public class VgoRuntimeLoader : MonoBehaviour
     {
         [SerializeField]
-        private string _FilePath = string.Empty;
+        private string _VgoFilePath = string.Empty;
 
-        private readonly VgoImporter _VgoImporter = new();
+        private readonly IVgoImporter _VgoImporter = new VgoImporter();
 
         private VgoModelAsset? _VgoModelAsset;
 
         private void Start()
         {
-            _VgoModelAsset = _VgoImporter.Load(_FilePath);
+            byte[] vgoBytes = File.ReadAllBytes(_VgoFilePath);
+
+            _VgoModelAsset = _VgoImporter.Load(vgoBytes);
         }
 
         private void OnDestroy()
@@ -88,7 +90,7 @@ You can easily run-time load a VGO file by writing a few scripts.
 [Wiki](https://github.com/izayoijiichan/VGO/wiki)
 
 ___
-Last updated: 4 November, 2024  
+Last updated: 26 December, 2026  
 Editor: Izayoi Jiichan
 
 *Copyright (C) 2020 Izayoi Jiichan. All Rights Reserved.*

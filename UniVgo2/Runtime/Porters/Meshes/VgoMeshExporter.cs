@@ -11,6 +11,7 @@ namespace UniVgo2.Porters
     using System.Linq;
     using System.Runtime.InteropServices;
     using UnityEngine;
+    using UnityEngine.Rendering;
 
     /// <summary>
     /// VGO Mesh Exporter
@@ -81,6 +82,48 @@ namespace UniVgo2.Porters
         protected virtual VgoMesh CreateVgoMesh(IVgoStorage vgoStorage, in MeshAsset meshAsset, in IList<Material>? unityMaterialList)
         {
             Mesh mesh = meshAsset.Mesh;
+
+            for (int subMeshIndex = 0; subMeshIndex < mesh.subMeshCount; subMeshIndex++)
+            {
+                MeshTopology topology = mesh.GetTopology(subMeshIndex);
+
+                if (topology != MeshTopology.Triangles)
+                {
+                    throw new InvalidOperationException($"Mesh '{mesh.name}' submesh {subMeshIndex} has unsupported topology '{topology}'; only triangles can be exported.");
+                }
+            }
+
+            for (int channel = 0; channel < 8; channel++)
+            {
+                var attribute = (VertexAttribute)((int)VertexAttribute.TexCoord0 + channel);
+                int dimension = mesh.GetVertexAttributeDimension(attribute);
+
+                if (dimension != 0 && channel >= 4)
+                {
+                    Debug.LogWarning($"Mesh '{mesh.name}' UV channel {channel} will not be exported; only channels 0 through 3 are supported.");
+                }
+                else if (dimension != 0 && dimension != 2)
+                {
+                    Debug.LogWarning($"Mesh '{mesh.name}' UV channel {channel} has {dimension} components; it will be exported with two components, discarding any additional components.");
+                }
+            }
+
+            var bonesPerVertex = mesh.GetBonesPerVertex();
+
+            int verticesWithExcessWeights = 0;
+
+            for (int vertexIndex = 0; vertexIndex < bonesPerVertex.Length; vertexIndex++)
+            {
+                if (bonesPerVertex[vertexIndex] > 4)
+                {
+                    verticesWithExcessWeights++;
+                }
+            }
+
+            if (verticesWithExcessWeights > 0)
+            {
+                Debug.LogWarning($"Mesh '{mesh.name}' has {verticesWithExcessWeights} vertices with more than 4 bone weights; only 4 weights per vertex will be exported.");
+            }
 
             BlendShapeConfig? blendShapeConfig = meshAsset.BlendShapeConfig;
 

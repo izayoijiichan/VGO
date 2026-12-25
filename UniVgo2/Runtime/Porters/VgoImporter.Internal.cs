@@ -1031,16 +1031,27 @@ namespace UniVgo2
 
                 Material?[]? materials = null;
 
-                if (vgoMeshRenderer.materials != null &&
-                    vgoMeshRenderer.materials.Any() &&
-                    vgoModelAsset.MaterialList != null &&
-                    vgoModelAsset.MaterialList.Any())
+                if (vgoMeshRenderer.materials != null && vgoMeshRenderer.materials.Any())
                 {
                     var materialList = vgoModelAsset.MaterialList;
+                    materials = new Material?[vgoMeshRenderer.materials.Count];
 
-                    materials = vgoMeshRenderer.materials
-                        .Select(materialIndex => materialList[materialIndex])
-                        .ToArray();
+                    for (int i = 0; i < materials.Length; i++)
+                    {
+                        int materialIndex = vgoMeshRenderer.materials[i];
+
+                        if (materialIndex == -1)
+                        {
+                            continue;
+                        }
+
+                        if (materialList == null || materialIndex < 0 || materialIndex >= materialList.Count)
+                        {
+                            throw new FormatException($"nodes[{nodeIndex}].meshRenderer.materials[{i}] has an invalid material index: {materialIndex}.");
+                        }
+
+                        materials[i] = materialList[materialIndex];
+                    }
                 }
 
                 if (vgoNode.particle >= 0)
@@ -1192,6 +1203,11 @@ namespace UniVgo2
                 for (int jointIndex = 0; jointIndex < vgoSkin.joints.Length; jointIndex++)
                 {
                     int vgoSkinJointNodeIndex = vgoSkin.joints[jointIndex];
+
+                    if (vgoSkinJointNodeIndex == -1)
+                    {
+                        continue;
+                    }
 
                     if (vgoSkinJointNodeIndex.IsInRangeOf(nodes))
                     {

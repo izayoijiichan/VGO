@@ -30,7 +30,7 @@ namespace UniVgo2.Converters
         /// </summary>
         /// <param name="source">The source texture.</param>
         /// <param name="textureMapType">The texture map type.</param>
-        /// <param name="metallicRoughness">The metallic roughness.</param>
+        /// <param name="metallicRoughness">The material roughness; not baked into the texture.</param>
         /// <returns></returns>
 #if UNITY_2021_2_OR_NEWER
         public virtual Texture GetImportTexture(in Texture source, in VgoTextureMapType textureMapType, in float metallicRoughness = -1.0f)
@@ -64,7 +64,7 @@ namespace UniVgo2.Converters
         /// <param name="source">The source texture.</param>
         /// <param name="textureMapType">The texture map type.</param>
         /// <param name="colorSpaceType">The color space type.</param>
-        /// <param name="metallicSmoothness">The metallic smoothness.</param>
+        /// <param name="metallicSmoothness">The material smoothness; not baked into the texture.</param>
         /// <returns></returns>
 #if UNITY_2021_2_OR_NEWER
         public virtual Texture GetExportTexture(in Texture source, in VgoTextureMapType textureMapType, in VgoColorSpaceType colorSpaceType, in float metallicSmoothness = -1.0f)

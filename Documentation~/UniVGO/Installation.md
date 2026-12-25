@@ -37,8 +37,8 @@ This package is required for any Unity version.
 |:---|:---:|:---:|:---:|:---:|:---:|
 |com.unity.nuget.newtonsoft-json|Unity Technologies|Nuget|13.0.2|3.2.2|27 Oct, 2025|
 |com.izayoi.unishaders|IzayoiJiichan|GitHub||1.6.1|1 Aug, 2023|
-|com.izayoi.vgospringbone|IzayoiJiichan|GitHub||1.1.2|24 Aug, 2022|
-|com.izayoi.univgo|IzayoiJiichan|GitHub|VGO 2.5|2.5.25|18 Dec, 2026|
+|com.izayoi.vgospringbone|IzayoiJiichan|GitHub||1.1.3|18 Dec, 2026|
+|com.izayoi.univgo|IzayoiJiichan|GitHub|VGO 2.5|2.5.26|26 Dec, 2026|
 
 #### Additional Packages
 
@@ -119,8 +119,8 @@ To use UniVGO, add the following settings.
   ],
   "dependencies": {
     "com.izayoi.unishaders": "1.6.1",
-    "com.izayoi.univgo": "2.5.25",
-    "com.izayoi.vgospringbone": "1.1.2",
+    "com.izayoi.univgo": "2.5.26",
+    "com.izayoi.vgospringbone": "1.1.3",
     "com.unity.nuget.newtonsoft-json": "3.2.2",
   }
 }
@@ -315,32 +315,32 @@ The version combinations are as follows.
 
 |UniVRM|UniVGO|min Unity|
 |:---:|:---:|:---:|
-|0.100.0|2.5.25|2020.3|
-|0.101.0|2.5.25|2020.3|
-|0.102.0|2.5.25|2020.3|
-|0.103.2|2.5.25|2020.3|
-|0.104.2|2.5.25|2020.3|
-|0.105.0|2.5.25|2020.3|
-|0.106.0|2.5.25|2020.3|
-|0.107.2|2.5.25|2020.3|
-|0.108.0|2.5.25|2020.3|
-|0.109.0|2.5.25|2020.3|
-|0.110.0|2.5.25|2020.3|
-|0.111.0|2.5.25|2020.3|
-|0.112.0|2.5.25|2021.3|
-|0.113.0|2.5.25|2021.3|
-|0.114.0|2.5.25|2021.3|
-|0.115.0|2.5.25|2021.3|
-|0.116.0|2.5.25|2021.3|
-|0.117.0|2.5.25|2021.3|
-|0.118.0|2.5.25|2021.3|
-|0.119.0|2.5.25|2021.3|
-|0.120.0|2.5.25|2021.3|
-|0.121.0|2.5.25|2021.3|
-|0.122.0|2.5.25|2021.3|
-|0.123.0|2.5.25|2021.3|
-|0.124.2|2.5.25|2021.3|
-|0.125.0|2.5.25|2021.3|
+|0.100.0|2.5.26|2020.3|
+|0.101.0|2.5.26|2020.3|
+|0.102.0|2.5.26|2020.3|
+|0.103.2|2.5.26|2020.3|
+|0.104.2|2.5.26|2020.3|
+|0.105.0|2.5.26|2020.3|
+|0.106.0|2.5.26|2020.3|
+|0.107.2|2.5.26|2020.3|
+|0.108.0|2.5.26|2020.3|
+|0.109.0|2.5.26|2020.3|
+|0.110.0|2.5.26|2020.3|
+|0.111.0|2.5.26|2020.3|
+|0.112.0|2.5.26|2021.3|
+|0.113.0|2.5.26|2021.3|
+|0.114.0|2.5.26|2021.3|
+|0.115.0|2.5.26|2021.3|
+|0.116.0|2.5.26|2021.3|
+|0.117.0|2.5.26|2021.3|
+|0.118.0|2.5.26|2021.3|
+|0.119.0|2.5.26|2021.3|
+|0.120.0|2.5.26|2021.3|
+|0.121.0|2.5.26|2021.3|
+|0.122.0|2.5.26|2021.3|
+|0.123.0|2.5.26|2021.3|
+|0.124.2|2.5.26|2021.3|
+|0.125.0|2.5.26|2021.3|
 
 Write the following in `<Project> /Packages/package.json`.
 
@@ -397,7 +397,7 @@ https://github.com/izayoijiichan/VGO/wiki/How-to-use-UniVRM-and-UniVGO-together
 |2022.3.0f1|BRP|UniVGO + UniVRM|[Link](https://github.com/izayoijiichan/univgo2.sample.unity.project/tree/unity2022.3.brp.univrm)|
 
 ___
-Last updated: 18 Dec, 2026
+Last updated: 26 Dec, 2026
 
 Editor: Izayoi Jiichan
 

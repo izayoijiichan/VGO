@@ -166,7 +166,7 @@ namespace UniVgo2
             _SkinnedMeshRendererList = _RendererList
                 .Where(r => r is SkinnedMeshRenderer)
                 .Select(r => (SkinnedMeshRenderer)r)
-                .Where(x => x.bones != null && x.bones.Any())
+                .Where(x => x.sharedMesh != null || (x.bones != null && x.bones.Any()))
                 .ToList();
 
             _MeshRendererAssetList = GetMeshRendererAssetList(_RendererList);
@@ -299,6 +299,16 @@ namespace UniVgo2
                     }
 #endif
                     materialList.Add(material);
+                }
+
+                if (renderer is ParticleSystemRenderer particleRenderer)
+                {
+                    Material trailMaterial = particleRenderer.trailMaterial;
+
+                    if (trailMaterial != null && !materialList.Contains(trailMaterial))
+                    {
+                        materialList.Add(trailMaterial);
+                    }
                 }
             }
 

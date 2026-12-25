@@ -60,22 +60,24 @@ VGOファイルをアセット内に配置するだけで簡単に取り込み�
 
 
 ~~~csharp
-    using System;
+    using System.IO;
     using UnityEngine;
     using UniVgo2;
 
     public class VgoRuntimeLoader : MonoBehaviour
     {
         [SerializeField]
-        private string _FilePath = string.Empty;
+        private string _VgoFilePath = string.Empty;
 
-        private readonly VgoImporter _VgoImporter = new();
+        private readonly IVgoImporter _VgoImporter = new VgoImporter();
 
         private VgoModelAsset? _VgoModelAsset;
 
         private void Start()
         {
-            _VgoModelAsset = _VgoImporter.Load(_FilePath);
+            byte[] vgoBytes = File.ReadAllBytes(_VgoFilePath);
+
+            _VgoModelAsset = _VgoImporter.Load(vgoBytes);
         }
 
         private void OnDestroy()
@@ -88,7 +90,7 @@ VGOファイルをアセット内に配置するだけで簡単に取り込み�
 [Wiki](https://github.com/izayoijiichan/VGO/wiki)
 
 ___
-最終更新日：2024年11月4日  
+最終更新日：2026年12月26日  
 編集者：十六夜おじいちゃん
 
 *Copyright (C) 2020 Izayoi Jiichan. All Rights Reserved.*

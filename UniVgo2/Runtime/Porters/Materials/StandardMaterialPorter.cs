@@ -184,6 +184,8 @@ namespace UniVgo2.Porters
 
             UniUrpShader.Utils.SetParametersToMaterial(material, urpLitDefinition);
 
+            material.SetSafeKeyword(UniUrpShader.Keyword.MetallicSpecGlossMap, urpLitDefinition.MetallicGlossMap != null);
+
             if (vgoMaterial.TryGetKeyword(Keyword.Emission, out bool enableEmission))
             {
                 material.SetSafeKeyword(UniUrpShader.Keyword.Emission, enableEmission);

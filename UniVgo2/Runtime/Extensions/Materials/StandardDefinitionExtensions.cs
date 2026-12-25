@@ -56,7 +56,11 @@ namespace UniVgo2
                 Metallic = brpStandardDefinition.Metallic,
                 MetallicGlossMap = brpStandardDefinition.MetallicGlossMap,
 
-                Smoothness = UniUrpShader.PropertyRange.Smoothness.defaultValue,  // @notice
+                Smoothness = (brpStandardDefinition.MetallicGlossMap != null ||
+                    brpStandardDefinition.SmoothnessTextureChannel == UniStandardShader.SmoothnessTextureChannel.AlbedoAlpha)
+                    ? brpStandardDefinition.GlossMapScale
+                    : brpStandardDefinition.Glossiness,
+
                 SmoothnessTextureChannel = (UniUrpShader.SmoothnessTextureChannel)brpStandardDefinition.SmoothnessTextureChannel,
 
                 // Specular Gloss Map

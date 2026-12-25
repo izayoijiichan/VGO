@@ -270,6 +270,11 @@ namespace UniVgo2.Porters
 
             if (imageBytes.Any() == false)
             {
+                if (vgoTexture.mimeType != MimeType.Image_WebP)
+                {
+                    Debug.LogError($"Texture '{vgoTexture.name}' (source {vgoTexture.source}) has empty image data.");
+                }
+
                 return null;
             }
 
@@ -289,14 +294,27 @@ namespace UniVgo2.Porters
             {
                 if (vgoTexture.dimensionType == TextureDimension.Tex2D)
                 {
-                    var srcTexture2d = new Texture2D(width: 2, height: 2, TextureFormat.ARGB32, mipChain: false, linear: vgoTexture.IsLinear)
+                    using var resources = new TextureTemporaryResources();
+
+                    Texture2D srcTexture2d = resources.Track(new Texture2D(width: 2, height: 2, TextureFormat.ARGB32, mipChain: false, linear: vgoTexture.IsLinear)
                     {
                         name = vgoTexture.name
-                    };
+                    });
 
-                    ImageConversion.LoadImage(srcTexture2d, imageBytes);
+                    if (ImageConversion.LoadImage(srcTexture2d, imageBytes) == false)
+                    {
+                        Debug.LogError($"Failed to decode texture '{vgoTexture.name}' (source {vgoTexture.source}, MIME type '{vgoTexture.mimeType}').");
+                        return null;
+                    }
 
-                    return CreateTextureInternal2(vgoTexture, srcTexture2d);
+                    Texture? texture = CreateTextureInternal2(vgoTexture, srcTexture2d);
+
+                    if (texture == srcTexture2d)
+                    {
+                        resources.Keep(srcTexture2d);
+                    }
+
+                    return texture;
                 }
                 else if (vgoTexture.dimensionType == TextureDimension.Tex2DArray)
                 {
@@ -389,16 +407,25 @@ namespace UniVgo2.Porters
         {
             if (vgoTexture.dimensionType == TextureDimension.Tex2D)
             {
-                var srcTexture2d = new Texture2D(imageInfo.Width, imageInfo.Height, TextureFormat.ARGB32, mipChain: false, linear: vgoTexture.IsLinear)
+                using var resources = new TextureTemporaryResources();
+
+                Texture2D srcTexture2d = resources.Track(new Texture2D(imageInfo.Width, imageInfo.Height, TextureFormat.ARGB32, mipChain: false, linear: vgoTexture.IsLinear)
                 {
                     name = vgoTexture.name
-                };
+                });
 
                 srcTexture2d.SetPixels32(imageInfo.Pixels);
 
                 srcTexture2d.Apply();
 
-                return CreateTextureInternal2(vgoTexture, srcTexture2d);
+                Texture? texture = CreateTextureInternal2(vgoTexture, srcTexture2d);
+
+                if (texture == srcTexture2d)
+                {
+                    resources.Keep(srcTexture2d);
+                }
+
+                return texture;
             }
             else if (vgoTexture.dimensionType == TextureDimension.Tex2DArray)
             {
@@ -458,7 +485,14 @@ namespace UniVgo2.Porters
                 return null;
             }
 
+            using var resources = new TextureTemporaryResources();
+
             Texture texture = _TextureConverter.GetImportTexture(srcTexture, vgoTexture.mapType, vgoTexture.metallicRoughness);
+
+            if (texture != srcTexture)
+            {
+                resources.Track(texture);
+            }
 
             texture.filterMode = (UnityEngine.FilterMode)vgoTexture.filterMode;
             texture.wrapMode = (UnityEngine.TextureWrapMode)vgoTexture.wrapMode;
@@ -469,19 +503,19 @@ namespace UniVgo2.Porters
             {
                 texture2D.Apply();
 
-                return texture2D;
+                return resources.Keep(texture2D);
             }
             else if (texture is Texture2DArray texture2DArray)
             {
                 texture2DArray.Apply();
 
-                return texture2DArray;
+                return resources.Keep(texture2DArray);
             }
             else if (texture is Texture3D texture3D)
             {
                 texture3D.Apply();
 
-                return texture3D;
+                return resources.Keep(texture3D);
             }
 
             return null;
@@ -602,7 +636,9 @@ namespace UniVgo2.Porters
 
             await Task.WhenAll(createImageInfoTasks);
 
-            return imageInfoDictionary.Values.ToList();
+            return Enumerable.Range(0, vgoStorage.Layout.textures.Count)
+                .Select(index => imageInfoDictionary[index])
+                .ToList();
         }
 
         #endregion

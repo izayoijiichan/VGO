@@ -320,7 +320,8 @@ namespace UniVgo2.Porters
         public override Material CreateMaterialAsset(in VgoMaterial vgoMaterial, in Shader shader, in List<Texture?> allTextureList)
         {
 #if IZAYOI_NOVA_SHADER_UTILITY_2_0_OR_NEWER
-            if (shader.name.StartsWith("Nova/Particles/") == false)
+            if ((shader.name.StartsWith("Nova/Particles/") == false) &&
+                (shader.name.StartsWith("Nova/UIParticles/") == false))
             {
 #if NET_STANDARD_2_1
                 ThrowHelper.ThrowNotSupportedException(vgoMaterial?.shaderName ?? string.Empty);

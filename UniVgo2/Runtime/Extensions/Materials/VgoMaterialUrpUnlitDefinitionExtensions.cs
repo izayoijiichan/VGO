@@ -100,7 +100,7 @@ namespace UniVgo2
 
                     Cutoff = vgoMaterial.GetSafeFloat(UniUrpShader.Property.Cutoff, UniStandardShader.PropertyRange.Cutoff),
 
-                    BaseColor = vgoMaterial.GetColorOrDefault(UniUnlitUtil.PropNameColor, Color.white),
+                    BaseColor = vgoMaterial.GetColorOrDefault(UniUnlitUtil.PropNameColor, Color.white).gamma,
 
                     BaseMap = null,
                     BaseMapScale = Vector2.one,

@@ -28,7 +28,7 @@ namespace Vgo.Core
         [DefaultValue(-1)]
         public int skeleton = -1;
 
-        /// <summary>Indices of skeleton nodes, used as joints in this skin.</summary>
+        /// <summary>Indices of skeleton nodes, used as joints in this skin; -1 represents a null joint.</summary>
         /// <remarks>The array length must be the same as the `count` property of the `inverseBindMatrices` accessor (when defined).</remarks>
         [JsonProperty("joints", Required = Required.Always)]
         public int[]? joints;

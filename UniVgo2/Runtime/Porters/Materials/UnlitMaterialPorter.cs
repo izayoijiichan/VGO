@@ -131,6 +131,10 @@ namespace UniVgo2.Porters
                     material.SetTexture(UniUnlitUtil.PropNameMainTex, vgoMaterialParameter.MainTex);
                 }
 
+                material.SetTextureScale(UniUnlitUtil.PropNameMainTex, vgoMaterialParameter.MainTexScale);
+
+                material.SetTextureOffset(UniUnlitUtil.PropNameMainTex, vgoMaterialParameter.MainTexOffset);
+
                 material.SetSafeFloat(UniUnlitUtil.PropNameCutoff, vgoMaterialParameter.Cutoff);
 
                 material.SetSafeInt(UniUnlitUtil.PropNameCullMode, (int)vgoMaterialParameter.CullMode);

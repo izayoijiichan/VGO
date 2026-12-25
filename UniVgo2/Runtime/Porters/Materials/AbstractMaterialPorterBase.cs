@@ -876,17 +876,15 @@ namespace UniVgo2.Porters
                         continue;
                     }
 
+                    if (textureIndex.IsInRangeOf(allTextureList) == false)
+                    {
+                        Debug.LogError($"Material '{vgoMaterial.name}' texture property '{propertyName}' has an out-of-range texture index {textureIndex} (texture count: {allTextureList.Count}).");
+                        continue;
+                    }
+
                     try
                     {
-                        //if (allTextureList.TryGetValue(textureIndex, out Texture texture))
-                        //{
-                        //    material.SetTexture(propertyName, texture);
-                        //}
-
-                        if (textureIndex.IsInRangeOf(allTextureList))
-                        {
-                            material.SetTexture(propertyName, allTextureList[textureIndex]);
-                        }
+                        material.SetTexture(propertyName, allTextureList[textureIndex]);
                     }
                     catch
                     {

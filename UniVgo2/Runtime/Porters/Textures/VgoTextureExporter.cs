@@ -66,7 +66,7 @@ namespace UniVgo2.Porters
         /// <param name="texture">A unity texture.</param>
         /// <param name="textureMapType">The map type of texture.</param>
         /// <param name="colorSpaceType">The color space type of image.</param>
-        /// <param name="metallicRoughness">The metallic-roughness value.</param>
+        /// <param name="metallicRoughness">The material smoothness value, or -1 if unspecified.</param>
         /// <returns>The index of layout.texture.</returns>
         protected virtual int ExportTexture(
             IVgoStorage vgoStorage,
@@ -106,9 +106,16 @@ namespace UniVgo2.Porters
                 return vgoStorage.Layout.textures.IndexOf(vgoTexture);
             }
 
-            float metallicSmoothness = (metallicRoughness == -1.0f) ? -1.0f : (1.0f - metallicRoughness);
+            float roughness = (metallicRoughness == -1.0f) ? -1.0f : (1.0f - metallicRoughness);
 
-            Texture convertedTexture = _TextureConverter.GetExportTexture(srcTexture, textureMapType, colorSpaceType, metallicSmoothness);
+            using var resources = new TextureTemporaryResources();
+
+            Texture convertedTexture = _TextureConverter.GetExportTexture(srcTexture, textureMapType, colorSpaceType, metallicRoughness);
+
+            if (convertedTexture != srcTexture)
+            {
+                resources.Track(convertedTexture);
+            }
 
             int width = convertedTexture.width;
 
@@ -239,7 +246,7 @@ namespace UniVgo2.Porters
                 wrapMode = (global::Vgo.Core.TextureWrapMode)srcTexture.wrapMode,
                 wrapModeU = (global::Vgo.Core.TextureWrapMode)srcTexture.wrapModeU,
                 wrapModeV = (global::Vgo.Core.TextureWrapMode)srcTexture.wrapModeV,
-                metallicRoughness = metallicRoughness,
+                metallicRoughness = roughness,
             };
 
             vgoStorage.Layout.textures.Add(vgoTexture);

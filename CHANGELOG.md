@@ -1,5 +1,42 @@
 # Change Log
 
+## [2.5.26] - 2026-12-26
+
+- Changes
+  - Right-handed data exported by earlier versions is not automatically converted from the former incorrect coordinate conventions.
+  - Particle System exporter interfaces and rotation, velocity, and force module overrides now take additional material-list or coordinate arguments.
+  - ORM textures exported by earlier versions are not automatically corrected for the former smoothness conversion.
+- Fixes
+  - Reported out-of-range texture indices when importing common material properties.
+  - Restored URP Particle emission color and receive-shadows settings independently of other properties.
+  - Enabled importing NOVA UI Particle materials.
+  - Restored UniUnlit texture transforms and corrected Unlit color conversion during import.
+  - Preserved Standard smoothness and metallic maps when importing as URP Lit.
+  - Fixed ORM texture smoothness conversion to preserve the original texture values independently of material factors.
+  - Restored the active render texture and released temporary texture conversion resources after export and import.
+  - Preserved texture index order when decoding WebP images in parallel.
+  - Reported PNG and JPEG decoding failures instead of returning placeholder textures.
+  - Fixed mesh primitive attribute comparisons throwing when dictionaries have different keys but the same count.
+  - Preserved empty mesh renderer material slots during export and import.
+  - Fixed importing blend shapes without normal deltas.
+  - Restored blend shape tangent deltas on import.
+  - Preserved skinned mesh renderers without bones using empty skins.
+  - Preserved null bone slots and rejected bones outside the export hierarchy.
+  - Preserved zero bone weights without producing NaN during import.
+  - Rejected non-triangle mesh topologies during export instead of misinterpreting them as triangles.
+  - Warned when exporting unsupported UV channels or dimensions or more than four bone weights per vertex; excess data is omitted.
+  - Preserved negative scale and shear when converting inverse bind matrices between coordinate systems.
+  - Corrected right-handed BoxCollider size conversion.
+  - Corrected right-handed triangle winding when submesh indices are implicit.
+  - Converted Transform animation curves when exporting or importing right-handed geometry.
+  - Corrected right-handed Particle System shape rotation conversion.
+  - Converted Particle System velocity, orbital velocity, orbital offset, and force curves for right-handed geometry.
+  - Converted Particle System 3D rotation and angular velocity curves for right-handed geometry.
+  - Fixed Particle System shape mesh spawn speed export.
+  - Fixed Particle System Random Color gradient export and import.
+  - Fixed Particle System material selection when distinct materials share a name.
+  - Fixed Particle System single-axis rotation curve export and import.
+
 ## [2.5.25] - 2026-12-18
 
 - Changes

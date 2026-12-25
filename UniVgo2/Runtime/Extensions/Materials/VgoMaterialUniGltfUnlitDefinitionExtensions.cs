@@ -45,7 +45,7 @@ namespace UniVgo2
 
             var uniGltfUnlitDefinition = new UniGltfUnlitDefinition
             {
-                Color = vgoMaterial.GetColorOrDefault(UniUnlitUtil.PropNameColor, Color.white),
+                Color = vgoMaterial.GetColorOrDefault(UniUnlitUtil.PropNameColor, Color.white).gamma,
                 MainTex = null,
                 MainTexScale = vgoMaterial.GetTextureScaleOrDefault(UniUnlitUtil.PropNameMainTex, Vector2.one),
                 MainTexOffset = vgoMaterial.GetTextureOffsetOrDefault(UniUnlitUtil.PropNameMainTex, Vector2.zero),
